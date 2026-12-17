@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final de Clínica de Adultos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 42C8 36 2 24 5 16c3-7 11-6 15-3 4-3 12-4 15 3 3 8-3 20-15 26Z' fill='%23f0436f'/%3E%3Cpath d='M20 14c-5 0-9-2-11-6 4-1 7 0 9 2 0-3 1-6 3-8 2 2 2 5 2 8 2-2 5-3 9-2-2 4-7 6-12 6Z' fill='%235fbf8f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff0f5;--ink:#4b1430;--soft:#87506a;--card:#ffbdd5;--oncard:#5a1236;--paper:#fff;--panel:#ffdfea;--line:#ffb9d1;--g1:#ffd9e6;--g2:rgba(255,128,172,.42);--btn:#d4276c;--btn2:#9c144a;--onbtn:#fff;--ok:#0d7262;--mid:#8d5000;--no:#b5132f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0d1d;--ink:#ffe6ef;--soft:#e3aac2;--card:#7d2450;--oncard:#fff0f6;--paper:#3a142a;--panel:#4a1a36;--line:#8a3f63;--g1:#5c1c3c;--g2:rgba(255,128,172,.26);--btn:#ff8fb9;--btn2:#c74d80;--onbtn:#3a0a20;--ok:#7fe0cb;--mid:#ffc877;--no:#ff9fae}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0d1d;--ink:#ffe6ef;--soft:#e3aac2;--card:#7d2450;--oncard:#fff0f6;--paper:#3a142a;--panel:#4a1a36;--line:#8a3f63;--g1:#5c1c3c;--g2:rgba(255,128,172,.26);--btn:#ff8fb9;--btn2:#c74d80;--onbtn:#3a0a20;--ok:#7fe0cb;--mid:#ffc877;--no:#ff9fae}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,select,textarea,input{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,ui-rounded,system-ui,sans-serif}
+.w{max-width:780px;margin:0 auto;padding-inline:18px}
+strong{font-weight:800}
+button{min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--paper);padding:8px 18px;font-weight:800;cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:var(--onbtn);box-shadow:0 4px 0 var(--btn2)}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn2)}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(90deg,var(--g2) 50%,transparent 50%) 0 0/28px 28px,linear-gradient(var(--g2) 50%,transparent 50%) 0 0/28px 28px,var(--g1);padding-top:18px}
+header::after{content:"";display:block;height:13px;margin-top:16px;background:radial-gradient(circle at 12px 13px,var(--bg) 11.5px,transparent 12.5px) 0 0/24px 13px repeat-x}
+.top{display:flex;align-items:center;gap:10px}
+.top svg{width:42px;flex:none;transform:rotate(10deg)}
+header h1{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 18px;font-size:19px;font-weight:600;line-height:1.3}
+nav{display:flex;gap:6px;margin-top:14px}
+nav button{flex:1 1 auto;white-space:nowrap;font-size:15px;padding:6px 10px}
+@media(max-width:380px){nav{gap:4px}nav button{font-size:14px;padding:6px 5px}header h1{font-size:17px;padding-inline:14px}.w{padding-inline:14px}}
+nav button[aria-selected=true]{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
+</style>
+<header><div class="w">
+<div class="top"><h1>Final de Clínica de Adultos</h1><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 42C8 36 2 24 5 16c3-7 11-6 15-3 4-3 12-4 15 3 3 8-3 20-15 26Z" fill="#f0436f" stroke="#8c1a42" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 14c-5 0-9-2-11-6 4-1 7 0 9 2 0-3 1-6 3-8 2 2 2 5 2 8 2-2 5-3 9-2-2 4-7 6-12 6Z" fill="#5fbf8f" stroke="#8c1a42" stroke-width="2" stroke-linejoin="round"/><path d="M13 21v3M20 20v3M27 21v3M16 29v3M24 29v3" stroke="#ffe3a6" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+<nav role="tablist">
+<button role="tab" id="t-r" aria-selected="true">Responder</button>
+<button role="tab" id="t-q" aria-selected="false">¿Quién lo dijo?</button>
+<button role="tab" id="t-l" aria-selected="false">Respuestas</button>
+</nav>
+</div></header>
+
+<style>
+main{padding-block:10px 56px}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick label{font-weight:800}
+select,input[type=search]{min-height:48px;border:2px solid var(--line);border-radius:999px;background:var(--paper);padding:8px 16px;flex:1 1 220px}
+.card{position:relative;background:var(--card);color:var(--oncard);border-radius:28px;padding:20px 20px 26px;margin-top:60px}
+.card .meta{font-size:15px;font-weight:700;display:flex;gap:2px 12px;flex-wrap:wrap;padding-right:92px;min-height:44px;align-content:flex-start}
+.card h2{font-size:clamp(25px,6.6vw,36px);line-height:1.17;font-weight:600;margin-top:8px;text-wrap:balance}
+.mas{position:absolute;right:16px;top:-42px;width:82px}
+.mas svg,.verd svg{display:block;width:100%;overflow:visible}
+.ans{margin-top:20px}
+.ans label{font-weight:800;display:block}
+.ans small{display:block;color:var(--soft);font-size:15px;margin-bottom:8px}
+textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:22px;background:var(--paper);padding:14px 16px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .go{flex:1 1 100%;margin-bottom:4px}.row button:not(.go){flex:1}
+</style>
+<main class="w">
+<section id="p-r">
+<div class="pick"><label for="blk">Tema</label><select id="blk"></select></div>
+<div class="card"><div class="mas" id="mas"></div><div class="meta" id="meta"></div><h2 id="q">¿Cuándo termina un análisis según Freud?</h2></div>
+<div class="ans" id="ans">
+<label for="txt">Tu respuesta</label>
+<small>Decila en voz alta con el micrófono del teclado, o escribila. Nombrá autor, texto y año.</small>
+<textarea id="txt"></textarea>
+<div class="row"><button class="go" id="fix">Corregir</button><button id="dunno">No me sale</button><button id="skip">Pasar</button></div>
+</div>
+
+<style>
+#res{margin-top:24px}
+.verd{border-radius:28px;padding:16px 18px;background:var(--panel);display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:start;position:relative}.verd>svg,.verd>div{position:relative;z-index:1}
+.verd h3{font-size:27px;font-weight:600;line-height:1.15}.verd p{margin-top:4px}
+.b h3{color:var(--ok)}.m h3{color:var(--mid)}.n h3{color:var(--no)}
+.b svg{animation:hop .5s ease-out 2}
+@keyframes hop{50%{transform:translateY(-9px)}}
+.up{position:absolute;bottom:30px;width:20px;pointer-events:none;opacity:0;animation:up 1.5s ease-out forwards}
+@keyframes up{15%{opacity:1}100%{opacity:0;transform:translateY(-130px) rotate(18deg)}}
+#res h4{margin:24px 0 6px;font-size:19px;font-weight:600}
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ideas li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 8px;padding:12px 14px;background:var(--paper);border-radius:20px}
+.ideas .ic{font-weight:800;font-size:19px;line-height:1.35}
+.ideas .st{font-size:15px;font-weight:800}
+.s2 .ic,.s2 .st{color:var(--ok)}.s1 .ic,.s1 .st{color:var(--mid)}.s0 .ic,.s0 .st{color:var(--no)}
+.ideas .tx{line-height:1.5}
+.ideas button,.mini{min-height:44px;padding:4px 14px;font-size:15px;margin-top:8px}
+.src{margin:0;padding:0;list-style:none}.src li{padding:8px 0;border-bottom:2px dotted var(--line)}
+.src span{white-space:nowrap}.src small{display:block;color:var(--soft);font-size:15px}
+.y{color:var(--ok);font-weight:800}.x{color:var(--no);font-weight:800}
+.note{background:var(--panel);border-radius:20px;padding:12px 16px;margin-top:14px}
+.note b{display:block}
+details{border-bottom:2px dotted var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:800;padding:11px 0;min-height:44px}
+summary::marker{color:var(--btn)}
+details p{padding-bottom:12px}
+</style>
+<div id="res" hidden aria-live="polite"></div>
+
+<style>
+.prog{margin-top:40px}.prog h3{font-size:22px;font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 92px 62px;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;border-bottom:2px dotted var(--line);border-radius:0;padding:10px 0;font-weight:600}
+.bar i{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--paper);border:2px solid var(--line)}
+.bar i b{display:block;height:100%}.bar>span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;color:var(--soft)}
+@media(max-width:380px){.bar{grid-template-columns:minmax(0,1fr) 70px 58px;font-size:16px}}
+.bar svg{width:20px;vertical-align:-4px;margin-left:6px}
+.help{color:var(--soft);font-size:15px;margin-top:14px}
+</style>
+<div class="prog"><h3>Cómo venís</h3><div id="prog"></div>
+<p class="help">Cuenta como “Bien” si dijiste casi todas las ideas con los términos del texto, más el autor y el texto. La corrección busca términos: no se da cuenta si los dijiste al revés, y puede no reconocer algo bien dicho. Para eso está el botón “Sí lo dije”. El avance queda guardado solo en este dispositivo.</p>
+<button class="mini" id="reset">Borrar mi avance</button></div>
+</section>
+
+<style>
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{text-align:left;padding:12px 18px;font-weight:600;line-height:1.35;border-radius:22px}
+.opts button strong{display:block}
+.opts .good{border-color:var(--ok);border-width:3px}.opts .bad{border-color:var(--no);border-width:3px}
+#score{font-weight:700}
+#why{margin-top:14px}
+</style>
+<section id="p-q" hidden>
+<p id="score">Elegí de qué texto sale cada idea.</p>
+<div class="card"><div class="mas" id="mas2"></div><div class="meta">¿Quién lo dice y en qué texto?</div><h2 id="ph"></h2></div>
+<div class="opts" id="opts"></div>
+<div id="why" aria-live="polite"></div>
+<div class="row"><button class="go" id="nextq">Otra</button></div>
+</section>
+
+<style>
+#list h3{font-size:24px;font-weight:600;margin:30px 0 4px;line-height:1.2}
+#list .tx{padding-bottom:6px}
+</style>
+<section id="p-l" hidden>
+<div class="pick"><label for="find">Buscar</label><input type="search" id="find" placeholder="roca, Nasio, forclusión"></div>
+<div id="list"></div>
+</section>
+</main>
+
+<script>
+{
+const B={8:'Fin de análisis',1:'Síntoma y diagnóstico',2:'Inicio e instituciones',3:'Transferencia y contratransferencia',4:'Resistencias y superyó',5:'Intervenciones en la neurosis',6:'Psicosis',7:'Bordes, urgencia y acto'};
+/* fuente: autor, texto, año, regex autor, regex texto, origen (a: apunte, p: programa de la cátedra, c: a confirmar), aclaración */
+const P='Título y año según programas de la cátedra de 2020 a 2023.',C='Tu apunte no trae este dato: confirmalo con el programa.';
+const S={
+ati:['Freud','Análisis terminable e interminable','1937','freud','terminable'],
+kor:['Korman','Consideraciones sobre el final de análisis, en El oficio de analista','1996','korman|corman','oficio de(l)? analista|consideraciones sobre',P],
+nas:['Nasio','El tratamiento psicoanalítico de la histeria y el fin de análisis, en El dolor de la histeria','1992','nasio|nacio','dolor de la histeria|tratamiento psicoanalitico de la histeria',P],
+din:['Freud','Sobre la dinámica de la transferencia','1912','freud','dinamica de la transferencia'],
+amo:['Freud','Puntualizaciones sobre el amor de transferencia','1914','freud','puntualizaciones|amor de transferencia','Tu apunte dice 1914; se publicó en 1915.'],
+rrr:['Freud','Recordar, repetir y reelaborar','1914','freud','recordar repetir'],
+con:['Freud','Consejos al médico','1912','freud','consejos al medico'],
+ini:['Freud','Sobre la iniciación del tratamiento','1912','freud','iniciacion del tratamiento','Tu apunte y el programa dicen 1912; también se lo cita como 1913.'],
+c16:['Freud','Conferencia 16, Psicoanálisis y psiquiatría','1916','freud','conferencia (16|dieciseis)','El año no está en tu apunte: son las conferencias de 1915 a 1917.'],
+c17:['Freud','Conferencia 17, El sentido de los síntomas','1916','freud','conferencia (17|diecisiete)','El año no está en tu apunte: son las conferencias de 1915 a 1917.'],
+c19:['Freud','Conferencia 19, Resistencia y represión','1916','freud','conferencia (19|diecinueve)','El año no está en tu apunte: son las conferencias de 1915 a 1917.'],
+c23:['Freud','Conferencia 23, Los caminos de la formación de síntoma','1916','freud','conferencia (23|veintitres)','El año no está en tu apunte: son las conferencias de 1915 a 1917.'],
+c27:['Freud','Conferencia 27, La transferencia','1917','freud','conferencias? (27|veintisiete)','El año no está en tu apunte: son las conferencias de 1915 a 1917.'],
+c28:['Freud','Conferencia 28, La terapia analítica','1917','freud','conferencias? (28|veintiocho)|27 y 28','El año no está en tu apunte: son las conferencias de 1915 a 1917.'],
+c31:['Freud','Conferencia 31, La descomposición de la personalidad psíquica','1932','freud','conferencia (31|treinta y uno)','El año no está en tu apunte: son las nuevas conferencias, de 1932-33.'],
+c32:['Freud','Conferencia 32, Angustia y vida pulsional','1932','freud','conferencia (32|treinta y dos)','El año no está en tu apunte: son las nuevas conferencias, de 1932-33.'],
+map:['Freud','Más allá del principio de placer','1920','freud','mas alla del principio'],
+yoe:['Freud','El yo y el ello','1923','freud','el yo y el ello'],
+mas:['Freud','El problema económico del masoquismo','1924','freud','problema economico'],
+add:['Freud','Inhibición, síntoma y angustia (Addenda)','1925','freud','inhibicion sintoma|addenda|adenda','Tu apunte dice 1925; se publicó en 1926.'],
+mal:['Freud','El malestar en la cultura','1929','freud','malestar en la cultura','Tu apunte dice 1929; también se lo cita como 1930.'],
+cea:['Freud','Construcciones en el análisis','1937','freud','construcciones en (el )?(psico)?analisis','El año no está en tu apunte.'],
+sph:['Freud','Sobre la psicoterapia de la histeria','1895','freud','psicoterapia de la histeria|estudios sobre la histeria',P+' Figura como 1893-95.'],
+nyp:['Freud','Neurosis y psicosis','1924','freud','neurosis y psicosis|perdida de (la )?realidad','Tu apunte dice solo “en 1924”. El programa incluye “Neurosis y psicosis” (lo fecha en 1923) y “La pérdida de realidad en neurosis y psicosis” (1924).'],
+sch:['Freud','Puntualizaciones psicoanalíticas sobre un caso de paranoia (Schreber)','1911','freud','schreber|caso de paranoia',C],
+lac:['Lacan',null,null,'lacan',null,'Tus apuntes no dicen en qué texto.'],
+la1:['Lacan','Seminario 1, Los escritos técnicos de Freud','1953','lacan','seminario (1|uno)|escritos tecnicos',P],
+la3:['Lacan','Seminario 3, Las psicosis','1955','lacan','seminario (3|tres)','El año no está en tu apunte: es el seminario de 1955-56.'],
+due:['Duer','El sujeto en la estructura','2015','duer|duher','sujeto en la estructura'],
+rub:['Rubistein','Algunas cuestiones relativas al diagnóstico en psicoanálisis','1999','rubi(n)?stein','cuestiones relativas|diagnostico en psicoanalisis','Título según el programa de la cátedra.'],
+fra:['Frances','¿Somos todos enfermos mentales?','2014','franc(e|i)s','somos todos enfermos','Título según el programa de la cátedra.'],
+so9:['Soler','Del diagnóstico en psicoanálisis, en La querella de los diagnósticos','2009','soler','querella|del diagnostico (en|al) psicoanalisis','Título según el programa de la cátedra.'],
+so1:['Soler','¿Qué lugar para el analista?, en Estudios sobre las psicosis','1991','soler','que lugar para el analista|estudios sobre las? psicosis',P],
+aul:['Aulagnier','El aprendiz de historiador y el maestro-brujo','1992','aul?agn?ier|olanie|piera','aprendiz de historiador|maestro brujo','Título según el programa de la cátedra.'],
+mi5:['Miller','Introducción al método psicoanalítico','2005','miller','introduccion al metodo','Título según el programa de la cátedra.'],
+bar:['Barros','Psicoanálisis en el hospital','2009','barros','psicoanalisis en el hospital',C],
+ruh:['Rubistein','La práctica del psicoanálisis en el hospital','2004','rubi(n)?stein','practica del psicoanalisis en el hospital|acercamiento a la experiencia',P+' El año, confirmalo.'],
+gal:['Galende','Los tratamientos analíticos en las instituciones, en Psicoanálisis y salud mental','1990','galende','psicoanalisis y salud mental|tratamientos analiticos en las instituciones',P],
+gam:['Gamsie','La interconsulta: una práctica del malestar','2009','gam(s|z)ie?','practica del malestar|la interconsulta',P],
+zub:['Zuberman','Psicoanálisis y hospital',null,'(z|s)uberman','psicoanalisis y hospital',C],
+ley:['Ley de Salud Mental','Ley 26.657','2010','ley','ley','El número y el año no están en tu apunte.'],
+paz:['Rafael Paz','Preliminares sobre la contratransferencia','1995',' paz ','preliminares sobre',P],
+ko2:['Korman','Transferencias cruzadas, en El oficio de analista','1996','korman|corman','oficio de(l)? analista|transferencias cruzadas',P],
+mlr:['Milanese',null,null,'milanes(e|i)',null,'Tu apunte no trae título ni año, y no aparece en los programas que vimos.'],
+fer:['Élida Fernández','Algo es posible. Clínica psicoanalítica de locuras y psicosis','2005','fernandez','algo es posible|diagnosticar la psicosis','Está en un programa de la cátedra, junto con “Diagnosticar la psicosis” (1999). Confirmá de cuál sale.'],
+bel:['Belucci','El tratamiento de las psicosis','2015','bel(l)?uc(c)?i|belluchi|beluchi','tratamiento de las? psicosis',P],
+pan:['Belucci','Ataque de pánico: ¿categoría diferencial o nombre de la época?','2017','bel(l)?uc(c)?i|belluchi|beluchi','categoria diferencial|nombre de la epoca|ataque de panico',P],
+hei:['Heinrich','Bordes de la neurosis','1993','h(e)?(i)?nri(ch|c|k|que)','bordes de las? neurosis',P],
+ula:['Ulanosky','Fronteras, bordes, límites','2009','ul(l)?ano(s|v)','fronteras bordes|organizaciones fronterizas',P],
+iun:['Iunger','Clínica del pasaje al acto en la neurosis','1993','(i|y|j)unger','clinica del pasaje al acto',P],
+gar:['Garro',null,null,'garro',null,'Tu apunte no trae título ni año, y no aparece en los programas que vimos.']
+};
+/* pregunta: n, fuentes, texto, ideas [frase, términos exactos, con tus palabras], [repregunta, respuesta], extras {o: ojo, t: se tomó, k: trampas, min} ; "&&" = tienen que estar las dos cosas */
+const Q=[
+['8.1',['ati'],'¿Cuándo termina un análisis según Freud?',[
+['El análisis termina cuando *analista y paciente ya no se encuentran* en la sesión de trabajo analítico.','ya no se (encuentran|ven)|no se encuentran mas|dejan de (encontrarse|verse)','dejan? de (ver|ir)|no van mas'],
+['Primera condición: se resuelven *síntomas, angustias e inhibiciones*, y el paciente *deja de padecer*.','padec&&sintoma|inhibici|angustia','sintoma|deja de sufrir|no sufre|padec'],
+['Segunda condición: el analista considera haber *hecho consciente lo reprimido*, de manera de *no temer que se repitan* los procesos patológicos.','consciente&&repit|repet|vuelva','consciente|no se repit|no vuelva|reprimido'],
+['Hay otro significado de “término”, *más ambicioso*: que la *continuación* del análisis *no produciría ninguna ulterior alteración* en el sujeto.','ambicios|ulterior','alteracion|no cambiaria|no produciria|seguir no|continuacion']],
+['¿Un análisis exitoso protege para siempre?','No. No podemos hacer una profilaxis: el psicoanálisis trabaja sobre lo que aparece, no sobre lo que pueda llegar a aparecer.']],
+['8.2',['ati'],'¿De qué factores depende que un análisis llegue a buen término?',[
+['La neurosis tiene una *etiología mixta*: un factor *accidental* y un factor *constitutivo*.','accidental&&constitu','mixta|accidental|constitu|dos factores'],
+['El factor accidental es *lo traumático*. Si predomina, hay *mejor pronóstico*.','trauma&&pronostico|mas facil','trauma'],
+['Del lado constitutivo está la *intensidad pulsional*: la exigencia no desaparece, pero se espera que el paciente sea capaz de *dominarla*.','intensidad (pulsional|de las? pulsi)','pulsion'],
+['Y la *alteración del yo*, producto de los *mecanismos de defensa* y del desgaste de energía que le generan.','alteracion(es)? del yo','defensa']],
+['¿Por qué el trauma tiene mejor pronóstico?','Porque apunta a una elaboración psíquica: el sujeto puede tramitar la cantidad que no había sido ligada.'],
+{o:'Si hablás de la viscosidad: tu apunte la llama “cambiante e inestable”, pero viscosa es la libido que se pega y tarda en soltar. Confirmalo en el texto (apartado VI) antes de decirlo.',k:[['viscos.{0,90}(cambiante|inestable)','La viscosidad no sería lo “cambiante e inestable”, aunque tu apunte lo diga: viscosa es la libido que se pega y tarda en soltar. Confirmalo en el texto.']]}],
+['8.3',['ati'],'¿Qué es lo interminable de un análisis?',[
+['Lo interminable es *lo que vendrá*: otros hechos traumáticos que el psicoanálisis *no puede prevenir*.','lo que vendra|preven','futuro|otros conflictos|anticipar|mas adelante'],
+['El *dominio de las pulsiones* es siempre *parcial*: el gobierno pulsional del yo mejora, pero *sigue incompleto*.','parcial|incomplet','domin|gobierno'],
+['Y está la *roca dura de la castración*: la falta no se puede eliminar a pesar de un análisis exitoso.','roca','castracion|falta']],
+['¿Cómo aparece la roca de la castración?','En la mujer, como envidia del pene. En el hombre, como revuelta contra su actitud pasiva hacia otro hombre.']],
+['8.4',['nas'],'¿Qué es la prueba de la angustia de castración para Nasio?',[
+['En un *momento avanzado de la cura*, el paciente se encuentra ante la alternativa de *aceptar o negarse* a atravesar la prueba.','acept&&negar|no acept|rechaz| o no ','momento avanzado|decid|eleccion|elegir|acept'],
+['El análisis trata de *crear la angustia para resolverla*: reproduce la situación de peligro inconsciente.','(crea|cree|reproduc).{0,40}(angustia|peligro)','peligro|provoca|enfrent|afront'],
+['El analista lo acompaña *hasta el umbral*, da *un paso al costado* y funciona como *testigo simbólico*.','testigo','umbral|costado|acompan'],
+['Se atraviesa cuando el paciente comprende que puede aceptar la pérdida, porque lo que se juega *nunca es un todo sino una parte*.','(no|nunca).{0,20} todo','perdida|parte']],
+['¿Cómo llama Lacan a esta prueba?','Atravesamiento del fantasma.'],
+{o:'Las condiciones que crea el analista son tres ficciones: el Otro castrado, el Otro de la ley y el Otro del deseo perverso. Si las nombrás te pueden pedir que las expliques, y tu apunte no las desarrolla.'}],
+['8.5',['nas'],'¿Qué señales indican, según Nasio, que el análisis entra en su fase terminal?',[
+['El signo es que el paciente haya *cesado de encontrarse en espera de amor*, de demandarle al Otro la seguridad de recibirlo.','esper.{0,15}amor','amor|demandar'],
+['Comprende que el analista *no es un Otro completo* y lo *desidealiza*: ambos están castrados.','desidealiz|otro completo','castrad|falta|ideal|completo'],
+['Hay una *rememoración de los momentos iniciales* del análisis, *a modo de duelo*: la primera cita, los síntomas por los que consultó.','rememor|momentos iniciales|recuerd.{0,40}(inici|comienz|principio|primer)','duelo|comienzo|primera']],
+['¿Que desaparezcan los síntomas es una señal?','No. El fin de la cura no es el levantamiento de los síntomas, que tienen vida propia. Importan los cambios de posición subjetiva.'],
+{o:'Nasio dice que si se retoma un análisis es porque la finalización previa no se produjo adecuadamente. En tu apunte a esa frase parece faltarle un “de”: el paciente no dejó DE representar al Otro como completo.'}],
+['8.6',['kor'],'¿Qué es la neurosis “al temple analítico” de Korman?',[
+['Es la *neurosis de salida*, producto de una tarea psicoanalítica exitosa.','neurosis de salida','exitos|queda despues|producto|resultado'],
+['El *fin de análisis no equivale al fin de la neurosis*: de la escisión que nos hace *sujetos divididos* no nos curamos.','fin de(l)? analisis.{0,40}fin de la neurosis|nunca dejamos de ser neurotic|sujetos? dividid|escision','sigue siendo neurotic|no se cura|no nos curamos|seguimos'],
+['Hay un *relajamiento de la fijeza del fantasma*, que permite la aparición de *guiones inéditos*.','fijeza|guion(es)? inedit|relaja','fantasma|guion'],
+['Los indicadores: el paciente *modifica su modo de hablar*, es capaz de *sublimar* y de usar el *humor*.','humor|sublim','modo de hablar|habla (distinto|diferente)|indicador']],
+['¿Qué es “siniestrar”?','Hacer que lo propio comience a devenir extraño, para que el sujeto pueda desprenderse de los rasgos con los que se identifica tan fuertemente.']],
+['8.7',['kor'],'¿Qué pasa con la transferencia al final del análisis?',[
+['Al final la transferencia *debe caer*.','(debe|tiene que|se espera que).{0,25}ca(er|iga)|caida de la transferencia|transferencia.{0,15} cae|cae la transferencia','termina|desaparece|se disuelve'],
+['El analista deja de ocupar el lugar del *sujeto supuesto al saber*, que es un concepto de Lacan.','supuesto al saber','saber'],
+['El *interlocutor* que el paciente necesitaba *se internaliza*.','interlocutor|internaliz|interioriz','no (lo )?necesita|adentro'],
+['Supone un *duelo*: *desidealizar* a figuras importantes, incluido el analista.','duelo|desidealiz','separa|despedi']],
+['¿Y si la transferencia cae antes?','Entonces no hay tratamiento posible.'],
+{o:'De Korman son la caída del sujeto supuesto al saber (concepto de Lacan) y la desidealización. Que la transferencia “debe caer” y lo del interlocutor están en tu apunte de Freud de 1937, pero pueden ser una lectura de la clase: no digas “Freud dice” sin confirmarlo.'}],
+['8.8',['ati','nas','kor'],'Compará cómo piensan el fin de análisis Freud, Nasio y Korman.',[
+['*Freud*: hay que *robustecer al yo* para que domine la pulsión, y el límite es la *roca de la castración*.','freud&&roca|robustec|fortalec','roca|castracion|robustec|fortalec'],
+['*Nasio*: hay que atravesar la *prueba de la angustia de castración*; el duelo y la *autoseparación* siguen después de la última sesión.','nasio|nacio&&prueba|angustia de (la )?castracion|autoseparacion','angustia|prueba'],
+['*Korman*: la neurosis no termina, se transforma en una *neurosis al temple analítico*.','temple|neurosis de salida','korman|transforma'],
+['En los tres queda algo que no se elimina: hay que *aceptar la castración*, la *falta*.','(acept|asum|recono).{0,40}(falta|castracion|perdida)','falta|resto|castracion']],
+['¿Se puede volver a analizar?','Freud deja la puerta abierta a un retorno. Para Nasio, si se retoma es porque la finalización previa no se produjo adecuadamente.']],
+['8.9',['ati'],'¿Cuál es el objetivo del análisis en 1937 y cuál es su operación genuina?',[
+['El objetivo es el *acotamiento radical de las posibilidades de enfermar* y una *alteración más profunda de la persona*.','posibilidad(es)? de enfermar|alteracion (mas )?profunda|acotamiento','enfermar|cambio profundo'],
+['La operación genuina es *robustecer al yo*, para que ponga en marcha la *menor cantidad de mecanismos de defensa* posible.','robustec|fortalec.{0,8}yo','defensa|yo mas fuerte'],
+['La labor es *levantar la represión*, el mecanismo que más desgaste implica, y *darle un lugar a la pulsión*.','levanta.{0,12}represion|lugar a la pulsion','represion|pulsion'],
+['Se cumplió de manera óptima cuando las *vivencias patógenas pertenecen al pasado*, porque el yo tomó distancia de ellas.','al pasado|vivencias patogenas','pasado|distancia']],
+['¿Por qué el yo contraría el trabajo analítico?','Porque trata la curación como un peligro nuevo, y los mecanismos de defensa operan como resistencias.']],
+['8.10',['ati'],'¿Qué es la roca de la castración?',[
+['Es *aquello que no termina de resolverse* en un análisis.','no (se )?(termina|llega|puede).{0,14}resol|no se resuelve','limite|tope|no se puede'],
+['En la mujer corresponde a la *envidia del pene*.','envidia','mujer'],
+['En el hombre, a la *revuelta contra su actitud pasiva hacia otro hombre*.','pasiv','hombre'],
+['Se trata de *asumir la propia castración*: *toda elección exige una pérdida*, y la falta es el punto de partida del movimiento.','asum.{0,25}castracion|toda eleccion|eleccion.{0,25}perdida','perdida|falta']],
+['¿Qué cae bajo la represión en los dos casos?','Lo propio del sexo contrario.'],
+{o:'Lo de asumir la falta es una lectura con Lacan. Podés decir: “desde Lacan podemos pensar…”.'}],
+['8.11',['nas'],'¿Por qué dice Nasio que el analizado se separa dos veces?',[
+['Se separa de la *relación con su analista*, en la *última sesión*.','ultima sesion|separa.{0,30}analista','analista'],
+['También se separa *de sí mismo*, de las *versiones de su propia persona* que lo atravesaban.','si mismo|propia persona','versiones|de el mismo'],
+['Esa *autoseparación* es *intrapsíquica* y continúa de manera *indefinida* después de la última sesión.','auto ?separacion|indefinid|intrapsiquic','sigue|continua|despues']],
+['¿Qué dos registros distingue en la cura?','El registro temporal, con tres fases, y el del proceso psíquico, que se despliega en un tiempo ilimitado.']],
+['8.12',['nas'],'¿Cuáles son las tres fases del tratamiento según Nasio?',[
+['Primero, la transferencia *se instala gradualmente*.','gradual|se instala|instalacion','comienzo|inicio'],
+['Después, un estado de *crisis aguda*, donde el paciente se confronta con la *prueba de angustia*.','crisis','prueba|angustia'],
+['Por último, se *elabora el duelo* y el proceso de *autoseparación*.','duelo|auto ?separacion','separa']],
+['¿Qué marcan esas fases?','La evolución de la neurosis de transferencia.']],
+['8.13',['nas'],'¿Qué tres consecuencias tiene la prueba de angustia para Nasio?',[
+['El *dolor del duelo*: reencontrar lo que se perdió sabiéndolo irremediablemente perdido.','dolor|duelo','perdida|perdio'],
+['El *surgimiento del sujeto del inconsciente*, en una sucesión interminable de acontecimientos.','sujeto del inconsciente|sujeto absoluto','inconsciente'],
+['La *percepción de la identidad sexual* por el sujeto.','identidad sex|sexuad','sexual']],
+['¿Qué pasa si el paciente se niega a la prueba?','La cura suele interrumpirse bruscamente: se niega a la idea fantasmática de dejarse castrar.']],
+['8.14',['nas'],'Según Nasio, ¿por qué el neurótico entra en análisis y qué tiene de paradójico su angustia?',[
+['Entra por una *mala defensa* del yo: no puede deshacerse de la angustia de castración y *la convierte en síntomas*.','mala defensa|convierte.{0,15}sintoma','defensa|sintoma'],
+['La angustia *hace sufrir* al analizado, pero al mismo tiempo *lo tranquiliza*.','tranquiliz','sufr'],
+['El deseo neurótico es un *deseo de angustia*: por eso se resiste a soltarla.','deseo de angustia','soltar|fijad|resist'],
+['Para que renuncie a ella, el análisis debe *ofrecer una nueva*, atravesarla y entonces sí, dejarla.','(ofrec|crea|propon).{0,25}nueva|angustia nueva|nueva angustia','atraves']],
+['¿Qué queda al atravesarla?','Una soledad habitada, tranquilizadora, dice Nasio. Desde Lacan, el encuentro con el “no todo”.']],
+['8.15',['kor'],'¿Qué transformación de la neurosis describe Korman a lo largo del análisis?',[
+['Al comienzo del análisis hay una *neurosis inicial*.','neurosis (inicial|de inicio|de entrada|ordinaria)','comienzo|inici'],
+['El tratamiento la transforma en una *neurosis de transferencia*, que permite el trabajo del analista.','neurosis de transferencia','transferencia'],
+['Se busca alcanzar una *neurosis de salida*, *al temple analítico*.','neurosis de salida|temple','salida|final'],
+['Esa *metamorfosis* es una transformación global de la *dinámica psíquica* del sujeto.','metamorfosis|dinamica psiquica','transforma']],
+['¿Qué movimientos se ponen en juego?','Síntomas, fantasma, identificaciones, ideal del yo, narcisismo, organización pulsional y superyó.'],
+{o:'Tu apunte anuncia ocho movimientos y enumera siete. No digas “son ocho” si no tenés el que falta.',k:[[' ocho | 8 ','Tu apunte anuncia ocho movimientos pero enumera siete: si decís “ocho” te pueden pedir el que falta.']]}],
+['8.16',['kor'],'¿Qué hace el análisis con las identificaciones, según Korman?',[
+['No consiste en hacerlas conscientes *ni en romperlas*: el objetivo es *modificarlas*.','modific','romper|cambiar'],
+['No hay renacimiento del sujeto sino *recomposición del mosaico identificatorio*.','mosaico|recomposicion','renac'],
+['El paciente quiere curarse de sus rasgos, pero *tiene miedo* de que cambien, porque *su identidad gira en torno a ellos*.','miedo|identidad','resist|no quiere'],
+['Por eso el abordaje es *indirecto*: *siniestrar*, que lo propio comience a *devenir extraño*.','siniestr|indirect','extran']],
+['¿Y con el narcisismo?','No se trata de barrerlo sino de transformarlo. La pérdida de los soportes imaginarios es la antesala de su reorganización.']],
+['8.17',['kor'],'¿Qué pasa con el superyó y con los ideales al final del análisis, según Korman?',[
+['El superyó es *cultivo de la pulsión de muerte*: un *imperativo* que le exige al sujeto *gozar*.',' goz| goce|imperativo|cultivo','pulsion de muerte|exige'],
+['El análisis debe intentar hacerlo *más permisivo*.','permisiv','menos (sever|exig)|aflojar'],
+['Se busca que el paciente pueda actuar *sin la necesidad de aprobación ajena* y acercarse a su *propio deseo*.','aprobacion|propio deseo','deseo'],
+['Los ideales no son eliminados: *atraviesan el registro de la castración*.','ideal.{0,70}castracion|registro de la castracion','ideales']],
+['¿Qué implica reconocer al Otro castrado?','Aceptar la propia castración: dejar de buscar culpables externos y tomar las riendas de la propia vida.']],
+
+['1.1',['c23','c17'],'¿Qué es un síntoma para Freud?',[
+['El síntoma es el *resultado de un conflicto* psíquico.','conflicto','lucha'],
+['Es una *formación de compromiso*: dos fuerzas opuestas se reconcilian en él.','formacion de compromiso','dos fuerzas|compromiso'],
+['Es una *satisfacción sustitutiva* de la pulsión, desfigurada por la *censura*.','sustitutiva','satisfac|desfigur|censura'],
+['Es *rico en sentido*, y ese sentido está relacionado con la *vida del sujeto*.','sentido','vida']],
+['Si da satisfacción, ¿por qué el paciente se queja?','Porque esa satisfacción está desfigurada y no es conocida por el sujeto, que se queja de ella.'],{t:1}],
+['1.2',['c23'],'¿Por qué es tan difícil que un paciente suelte su síntoma?',[
+['Está *sostenido por ambas fuerzas* del conflicto; por eso es tan resistente.','(ambas|dos) fuerzas','conflicto|resistente'],
+['*No se renuncia a una satisfacción* a menos que haya *otra que la sustituya*.','renunci.{0,60}(sustitu|reempla|otra)','satisfac'],
+['Hay un *beneficio secundario* de la enfermedad, ligado a los rasgos de carácter.','beneficio secundario|ganancia (secundaria|de la enfermedad)','beneficio|ganancia'],
+['Si se lo levanta directamente, *se presentan sustitutos*.','sustitutos?( |$)|sintoma sustitut','otro sintoma|vuelve a aparecer']],
+['¿Qué es el beneficio secundario?','Una ganancia que se suma a la satisfacción primaria y corresponde a las bases de los rasgos de carácter. Por eso es una resistencia difícil de levantar.'],{t:1}],
+['1.3',['c23'],'¿Cómo explica Freud que se forme una neurosis en dos tiempos?',[
+['Primer tiempo: *predisposición por fijación libidinal*, hecha de constitución sexual y *vivenciar infantil*.','fijacion','predisposicion|infan'],
+['Segundo tiempo: un *vivenciar accidental*, traumático, en la vida adulta.','accidental','adult'],
+['La libido toma un *camino regrediente* hacia los puntos de fijación.','regredient|regres','vuelve'],
+['El trauma cobra efectos *de manera retroactiva*.','retroactiv|a posteriori|apres coup','despues']],
+['¿El trauma tiene que haber ocurrido de verdad?','No. Puede haber acontecido efectivamente o ser producto de una fantasía: ambos tienen fuerza en la constitución del síntoma.']],
+['1.4',['c16'],'¿En qué se diferencian la escucha del psiquiatra y la del psicoanalista?',[
+['En la psiquiatría *el saber lo posee el médico*, que se limita a *diagnosticar*.','(medico|psiquiatr).{0,50}saber|saber.{0,50}(medico|psiquiatr)','diagnostic|clasific|signos'],
+['Para el psicoanálisis es fundamental *escuchar aquello que dice el sujeto*.','(lo|aquello) que (dice|el sujeto|el paciente)|dice el (sujeto|paciente)|saber.{0,30}(paciente|sujeto)','paciente|sujeto'],
+['Investiga *el sentido que posee el síntoma para ese sujeto particular*.','sentido','singular|particular'],
+['Freud no las opone: deberían *trabajar en conjunto*, se necesitan la una a la otra.','conjunto|se necesitan|complement|no se (opone|resiste)|no las opone','juntas|ayud']],
+['¿Qué dice Soler sobre esto?','Que la psiquiatría escucha las huellas de la enfermedad en el discurso, y el psicoanálisis busca recuperar al sujeto.']],
+['1.5',['rub','so9'],'¿Para qué sirve el diagnóstico en psicoanálisis?',[
+['*Orienta la escucha y la posición* desde la que se interviene.','orienta','sirve|direccion|guia'],
+['No está de entrada: es *producido en transferencia*.','transferencia','se construye|de entrada'],
+['Da cuenta del *lugar del sujeto en la estructura*.','estructura','lugar del sujeto'],
+['Para Soler es una *hipótesis diagnóstica*, que puede corroborarse o refutarse.','hipotesis','corrobor|refut|etiquet']],
+['¿Qué riesgo tiene?','Comprender demasiado rápido e impedir que surja algo nuevo. Por eso se mantiene la atención parejamente flotante.']],
+['1.6',['fra'],'¿Qué critica Allen Frances del diagnóstico actual?',[
+['Critica la *sobrediagnosticación* actual.','sobre ?diagnos','exceso|demasiado|diagnostica mucho'],
+['Le representa un enorme beneficio económico a la *industria farmacéutica*.','farmaceutic|laboratorio','economic|mercantil'],
+['El diagnóstico *como primera respuesta obtura*: impide que advenga la palabra del sujeto.','obtura|primera respuesta','palabra'],
+['Hoy se exige una *solución inmediata* para los malestares de la *vida cotidiana*.','inmediat|vida cotidiana','rapid']],
+['¿Desde dónde hace esa crítica?','Desde la propia psiquiatría, no desde el psicoanálisis.'],
+{o:'Allen Frances es psiquiatra y dirigió el DSM-IV. Lo de obturar la palabra del sujeto, que está en tu apunte, parece la lectura de la cátedra. Confirmalo.'}],
+['1.7',['due'],'¿Qué relación plantea Duer entre la época y los modos de sufrir?',[
+['Cada *época produce subjetividades* diferentes, que tienen algo en común.','subjetividad','epoca'],
+['Hoy hay un *imperativo de goce*, a través de las modalidades de *consumo*.','imperativo|goce','consumo|mercado'],
+['Las presentaciones no son tan simbólicas: aparecen como *actings, ansiedades, cortes*.','acting|cortes|simbolic','ansiedad|cuerpo'],
+['La *pulsión de muerte aparece desmezclada* de la pulsión de vida.','desmezcl','pulsion de muerte']],
+['¿Qué se pregunta Duer sobre el sujeto?','“¿Hay sujeto?”. Problematiza el lugar del sujeto en la estructura hoy en día.']],
+['1.8',['sph','c28'],'¿Cómo llega Freud a la asociación libre y por qué deja la hipnosis?',[
+['Se encuentra con síntomas *sin correlato somático*, ante los cuales *la medicina no tiene respuestas*.','somatic|organic|medicina','cuerpo'],
+['La hipnosis *en algunos pacientes se podía aplicar y en otros no*.','algunos|no (con |a |en )?todos','hipnosis'],
+['Lo recordado *no entraba en conexión con el presente*, y el efecto *no era duradero*.','conexion|durader|presente','no duraba|recuerdo'],
+['Adopta la *asociación libre* para conocer el *material inconsciente*.','asociacion libre&&inconsciente|reprimid','asociacion libre']],
+['¿Qué pasos hubo en el medio?','El orden habitual es: hipnosis con método catártico, técnica de la presión (la mano en la frente) y asociación libre.'],
+{o:'Tu apunte dice que el método catártico consiste en poner la mano sobre la frente. Esa es la técnica de la presión; el método catártico se hacía con hipnosis. Confirmalo en “Sobre la psicoterapia de la histeria”.',k:[['catartic.{0,70}(mano|frente)','Poner la mano en la frente es la técnica de la presión, no el método catártico, que se hacía con hipnosis. Tu apunte los mezcla.']]}],
+
+['2.1',['con','ini'],'¿Cuáles son las reglas básicas del método psicoanalítico?',[
+['*Asociación libre*, la *regla fundamental*: que el paciente diga todo lo que se le ocurra sin omitir nada.','asociacion libre','todo lo que se le ocurr'],
+['*Atención parejamente flotante*: escuchar sin privilegiar una información por sobre la otra.','flotante','sin privilegiar|atencion'],
+['*Abstinencia*: *no satisfacer la demanda de amor* del paciente.','abstinencia|absten','no satisfacer'],
+['*Neutralidad*: no influenciar la cura desde la propia persona del analista y sus creencias.','neutralidad','creencias|no influ']],
+['¿Qué diferencia hay entre abstinencia y neutralidad?','La abstinencia es no satisfacer lo que el paciente demanda. La neutralidad es no influir con la propia persona y creencias.'],
+{t:1,o:'Tu apunte junta todo en estos dos textos. La abstinencia Freud la formula en “Puntualizaciones sobre el amor de transferencia”: confirmalo si te piden de dónde sale. Y la atención flotante no es “acordarse cronológicamente de todo”: es no fijarse en nada en particular.'}],
+['2.2',['ini'],'¿Para qué sirven las entrevistas preliminares?',[
+['Para *establecer un diagnóstico* y determinar si el paciente es *analizable*.','diagnostic|analizable','evaluar'],
+['Para establecer el *encuadre*: tiempo, honorarios, reglas.','encuadre','honorario|horario|reglas'],
+['Para transformar el *motivo de consulta en una demanda de análisis*.','demanda de analisis','motivo de consulta|demanda'],
+['Para que el sujeto comience a *responsabilizarse e implicarse* en aquello que le pasa, como dice Miller.','implic|responsabiliz','se pregunte|preguntarse']],
+['¿Freud las quería largas o cortas?','Lo más breves posible, para que no se instale la transferencia. Miller, en cambio, considera que no importa el tiempo que duren.'],{t:1}],
+['2.3',['aul'],'¿Qué plantea Piera Aulagnier sobre las entrevistas preliminares?',[
+['Se pregunta por la *analizabilidad* según las *condiciones de posibilidad*, tanto del paciente como del analista.','analizab|condiciones de posibilidad','condiciones'],
+['Del lado del paciente, la *predisposición a la pulsión de vida*.','pulsion de vida','vida'],
+['Del lado del analista, la *autoevaluación* de si puede *investir el discurso* del paciente.','invest|invist','auto ?evalua|auto ?analisis'],
+['Sirven para los *movimientos de apertura*: preparar el terreno, atendiendo a los silencios y los gestos.','apertura','silencio|gesto|terreno']],
+['¿Qué tiene que ver con el ajedrez?','No está en tus apuntes. La comparación es de Freud, en “Sobre la iniciación del tratamiento”: solo las aperturas y los finales de la partida se pueden describir de manera ordenada.'],
+{t:1,o:'La apertura de la partida, en neurosis y en psicosis, se tomó en el primer parcial de 2026 y no está desarrollada en tus apuntes.'}],
+['2.4',['mi5'],'¿Qué momentos distingue Miller al comienzo de un tratamiento?',[
+['*Avaluación clínica*: el sujeto llega para que se lo admita y busca el *aval del analista*. Tiene función diagnóstica.','avaluacion| aval','evaluacion|admit'],
+['*Localización subjetiva*: se pregunta *qué papel ocupa* en relación a lo que le sucede.','localizacion subjetiva','que papel|que lugar'],
+['*Introducción al inconsciente*.','introduccion (al|del) inconsciente','inconsciente']],
+['¿Por qué propone no admitir a un prepsicótico?','Porque el análisis puede desencadenar la psicosis. La presencia de fenómenos elementales es la indicación.'],
+{o:'La tercera etapa está vacía en tu apunte: mirala en el capítulo II. Además dice que el tiempo del inconsciente no es “cronológico ni lógico”; con Lacan y Miller se suele decir que no es cronológico, es lógico.',k:[['(no|ni) (es )?(cronologico|logico) ni','Con Lacan y Miller se suele decir que el tiempo del inconsciente no es cronológico sino lógico. Tu apunte dice “ni cronológico ni lógico”: confirmalo.']]}],
+['2.5',['ini'],'¿Qué diferencia hay entre motivo de consulta y demanda de análisis?',[
+['El *motivo de consulta* es lo que el sujeto *manifiesta*, la *razón por la que decide consultar*.','manifiest|razon|por (la|lo) que|lo que (trae|dice)','motivo de consulta'],
+['La *demanda de análisis* es *una pregunta de uno mismo en relación a un otro*.','pregunta','demanda de analisis'],
+['El analista debe intentar *transformar* uno en la otra: de eso se trata el trabajo.','transform','pasaje|pasar']],
+['¿De qué depende que ese pasaje ocurra?','De la posición que adopta el analista ante el discurso del paciente, dice Barros.'],{o:'“Demanda de análisis” es un término que viene de Lacan. Tu apunte lo pone en el resumen de los escritos técnicos de Freud: no lo digas como “Freud dice”.'}],
+['2.6',['bar'],'¿Por qué Barros dice que no hay que ceder a la demanda del paciente?',[
+['Porque lo que un sujeto *pide no equivale a lo que desea*, como plantea Lacan.','(pide|demanda|pedido).{0,50}dese','deseo|desea'],
+['Para hacer emerger el deseo hay que ir *más allá de la demanda*: es la *metonimia de la demanda*.','mas alla|metonimia','emerg|aparezca'],
+['Ponerse en el lugar del *Otro pleno* desestima aquello que *pide ser escuchado*.','otro pleno|pide ser escuchad|ideal del yo','todo lo puede|respuesta'],
+['No responder a la demanda *no es negarle un vaso de agua* a quien tiene sed.','vaso de agua','hay pedidos|algunos pedidos']],
+['¿Cuándo sí se responde a la demanda de ayuda?','Por ejemplo, para cesar una situación de violencia a través de la intervención de un juez.']],
+['2.7',['ruh'],'¿Se puede hacer psicoanálisis en una institución?',[
+['Sí: *la escucha y la posición del analista son invariantes*.','invariante|escucha|posicion del analista','analista'],
+['Lo que es distinto es el *encuadre*.','encuadre','horario|tiempo'],
+['La institución *posibilita*, porque llega a vastos sectores y permite formarse, y también *obstaculiza*, porque *objetiva* a las personas.','posibilit&&obstacul','obstacul|posibilit|objetiv|formacion'],
+['El tratamiento comienza *cuando se abre paso al inconsciente*: no depende de si se paga o de si es en un hospital.','abre (el )?paso','inconsciente|no depende']],
+['¿Qué es la transferencia institucional, según Galende?','La transferencia que el paciente ya trae con la institución, previa a la analítica. Suele presentarse como un obstáculo.'],{t:1}],
+['2.8',['gal'],'¿Qué diferencia hace Galende entre psicoanálisis y psicoterapia?',[
+['El psicoanálisis analiza las *estructuras productoras de conflicto*.','conflicto','estructura'],
+['Establece la relación entre *el síntoma y la verdad* de un sujeto concebido como *dividido*.','verdad|dividid','sujeto'],
+['La psicoterapia busca *resolver el síntoma* y *responder a la demanda*.','resolver|responder a la demanda|responde a la demanda','sintoma|demanda'],
+['La psicoterapia autoriza la utilización del *terapeuta en tanto persona*.','(en tanto|como) persona|persona del terapeuta','persona']],
+['¿Qué condiciones les pide a las instituciones?','Privacidad de la relación, que el analista dirija la cura, y respeto por el tiempo y la frecuencia de las sesiones.'],{t:1}],
+['2.9',['gam'],'¿Qué hace un psicoanalista en una interconsulta?',[
+['Participa de *dispositivos no psicoanalíticos*: interviene como *psicopatólogo*.','psicopatologo|no (es )?(psico)?analitic','dispositivo'],
+['Los médicos le suponen un *saber total*, al que *no debe intentar responder*.','saber total','saber'],
+['Se abstiene de suponer y *hace preguntas*, desde el lugar del *no saber*.','pregunt|no saber','interrog'],
+['Interrogar lo ubica en una *terceridad* y produce una *pausa*.','tercer|pausa','distancia']],
+['¿Sobre quién interviene?','Sobre el médico, el paciente o el equipo: donde pueda ubicar algo que descomprima la consulta.'],{t:1}],
+['2.10',['zub'],'Contá el caso que trae Zuberman. ¿Qué cambió con la supervisión?',[
+['Es un chico del *Hospital Ameghino*, concebido por todos como un *“psicótico bárbaro”*.','ameghino|barbaro','chico|psicotico'],
+['El *etiquetamiento* impedía acceder a la *singularidad* de ese paciente.','etiquet|singular','diagnostico'],
+['Zuberman, *agente externo* a la institución, logra *correrse del diagnóstico*.','extern|corre.{0,6} del diagnostico','de afuera|por fuera'],
+['La supervisión *alivia y reubica* a la psicóloga, y el paciente *no queda excluido*.','alivi|reubic|exclu','supervis|psicologa']],
+['¿Qué muestra del trabajo en instituciones?','Que el analista escucha lo que se escapa de la lógica institucional, sin desobedecer sus normas.']],
+['2.11',['ley'],'¿Qué plantea la Ley de Salud Mental sobre la internación?',[
+['Que las personas permanezcan *la menor cantidad de tiempo posible*, para que *no queden excluidas* de la sociedad.','menor (cantidad de )?tiempo|exclu','poco tiempo|menos posible|breve|corta'],
+['Se interna ante un *riesgo cierto e inminente* para sí o para terceros.','riesgo cierto|inminente','riesgo'],
+['La avalan *dos profesionales* de la salud y debe estar *justificada*.','(dos|2) profesional|justific','profesional|firma'],
+['Promueve la construcción de *dispositivos por fuera de los psiquiátricos*.','dispositivo|fuera de los','comunidad|alternativ']],
+['¿La internación es el primer recurso?','No. La ley la trata como un recurso restrictivo, para cuando aporta más beneficios que las otras opciones.'],
+{o:'Tu apunte dice que la internación “es solo el primer recurso” y se puede entender al revés. Miralo en los artículos 14 y 20 de la ley.',k:[['primer recurso','La ley trata la internación como un recurso restrictivo, no como el primero. Tu apunte se presta a confusión.']]}],
+['2.12',['ini','ruh','bar'],'¿Qué función cumple el dinero en el tratamiento? ¿Y en el hospital, donde no se paga?',[
+['Para Freud es el *trabajo del analista*, su *fuente de ingreso*.','fuente de ingreso|trabajo del analista','cobr'],
+['Es un *símbolo de la relación asimétrica*, y aquello que el paciente *cede* para generar un movimiento.','asimetr| cede','simbolo'],
+['En el hospital el paciente también paga: *paga con su goce*, dice Rubistein.','goce','paga igual|tambien paga'],
+['Para Barros un tratamiento en un hospital *nunca es gratuito*: exige *compromiso y trabajo*.','gratuit|gratis','compromiso']],
+['¿Qué riesgo ve Barros en el “pago simbólico”?','Que el analista goce de aquello que hace el paciente a modo de pago, y quede implicado como sujeto.']],
+
+['3.1',['din'],'¿Qué es la transferencia?',[
+['Freud la concibe como el *motor del tratamiento*.','motor','fundamental'],
+['El paciente *transfiere a la figura del analista* sus *modalidades de vínculo*.','transfier|modalidad(es)? de vinculo|mociones','vincul|relacion'],
+['Cada uno establece en su vida amorosa un *clisé*, un *mosaico identificatorio* de la temprana infancia, que *repite*.','clise|cliche|mosaico','repite|repeticion|infancia'],
+['Es algo *artificial*: se dirige al *lugar que ocupa el analista*, no a su persona.','artificial|artificio|ficcion|lugar que ocupa','lugar']],
+['¿Por qué distingue al psicoanálisis de otras terapias?','Porque el psicoanálisis implica el análisis de la transferencia.'],{t:1}],
+['3.2',['c27'],'¿Por qué Freud dice que la transferencia es motor y también obstáculo?',[
+['La positiva, de *sentimientos tiernos y amistosos*, funciona como *motor*.','tiern|amistos','positiva'],
+['Los sentimientos *eróticos* y los *hostiles*, que son la transferencia negativa, funcionan como *obstáculos*.','erotic|hostil','negativa|amoros'],
+['Cuando las *asociaciones se detienen*, la transferencia *ha devenido resistencia*.','asociacion','resistencia'],
+['El analista *interviene cuando se convierte en resistencia*; de lo contrario, la *deja fluir*.','fluir|deja (correr|pasar)|interv.{0,60}resistencia','interv']],
+['¿Qué hace el analista con esos sentimientos?','No los responde ni los rechaza: demuestra que no están dirigidos a él.'],
+{t:1,o:'Uno de tus apuntes habla de “rechazar la transferencia” para ponerla a trabajar; otros dos dicen que no hay que responder ni rechazar. La posición de Freud es la segunda.',k:[['rechazar la transferencia','Freud dice que no hay que responder ni rechazar esos sentimientos. Lo de “rechazar la transferencia” está en uno de tus apuntes, pero los otros dos dicen lo contrario.','(ni|no) rechazar']]}],
+['3.3',['c28','c27'],'¿Qué es la neurosis de transferencia?',[
+['La *neurosis de inicio* se *transforma* en una neurosis de transferencia.','transform','neurosis (de inicio|ordinaria|inicial)'],
+['La *libido*, que estaba concentrada en los síntomas, *se concentra en la figura del analista*.','libido','figura del analista|hacia el analista'],
+['Es una *neurosis artificial*, donde los síntomas cobran un *significado nuevo*.','artificial|significado nuevo|nuevo significado','sentido nuevo|nuevo sentido|actualiz'],
+['Lo que se repite está en *relación causal* con la condición para que se contraiga la neurosis: da *acceso al inconsciente*.','relacion causal|acceso al inconsciente','conflicto|repite']],
+['¿En qué otro sentido usa Freud ese término?','En su nosografía: separa las neurosis de transferencia, analizables, de las neurosis narcisistas, no analizables.']],
+['3.4',['rrr','c28'],'Si la transferencia es una repetición, ¿cómo puede producir un cambio?',[
+['Es una *repetición en acto*, pero el analista es una *figura nueva*.','figura nueva|en acto','nuevo|distint'],
+['El analista se posiciona desde la *abstinencia y la neutralidad* para *escuchar algo distinto*.','abstinencia|neutralidad|escuchar algo','no responde'],
+['Se trata de *modificar la repetición* para que aparezca la *diferencia*.','diferencia|modific','cambi'],
+['El sujeto puede *posicionarse de otra manera* y *reelaborar la resistencia*.','reelabor|posicion','otra manera|otro lugar']],
+['¿En qué texto desarrolla Freud el trabajo con la repetición?','En “Recordar, repetir y reelaborar”, de 1914.'],{o:'Lo de la “figura nueva” está en tu apunte de las conferencias 27 y 28; la reelaboración, en el de 1914.'}],
+['3.5',['amo'],'¿Qué hace el analista si el paciente se enamora de él?',[
+['Debe *abstenerse de responder* a ese amor: es un *principio invariante* del psicoanálisis.','absten|abstin','no responde|no corresponde'],
+['*No se trata de un amor real*, porque el paciente *no conoce al analista*.','no.{0,20}amor (real|verdadero)|no (lo )?conoce','proyeccion|no es real'],
+['Ese amor *obtura la asociación libre*: el sujeto no quiere hablar de otra cosa.','obtura|asociacion','resistencia|obstacul'],
+['Es un *artificio, una ficción*, necesaria para la neurosis de transferencia.','artificio|ficcion|artificial','lugar|trabajar']],
+['¿Cómo argumenta Freud que es una resistencia?','Si la paciente estuviese verdaderamente enamorada se curaría rápidamente para poder estar con él. Sucede lo contrario: el tratamiento se ve obstaculizado.'],
+{k:[['rechazar la transferencia','Freud dice que no hay que responder ni rechazar esos sentimientos. Tus apuntes se contradicen en esto.','(ni|no) rechazar']]}],
+['3.6',['paz','la1'],'¿Qué es la contratransferencia?',[
+['Son las *mociones pulsionales activadas en el analista* a partir de los *dichos del analizado*.','mociones|activ.{0,12} en el analista|pulsional','siente el analista|sentimientos del analista|le pasa al analista'],
+['Es una *condición intrínseca* de un análisis: nadie niega que suceda.','intrinsec','siempre|propio de|todo analisis|nadie'],
+['*No todos los sentimientos* son contratransferenciales, solo los que comprometen lo pulsional.','no todo','solo'],
+['Para Paz tiene un *uso técnico*; para Lacan es una *resistencia del lado del analista*.','uso tecnico|resistencia','herramienta|obstaculo']],
+['¿Qué indica que los dichos del paciente resuenen en el analista?','Que hay dos inconscientes en juego.'],{t:1}],
+['3.7',['paz','la1','ko2'],'Compará cómo piensan la contratransferencia Paz, Lacan y Korman.',[
+['*Paz* habla de su *operativización*: primero hay que *recobrarse* del involucramiento y después ponerla a trabajar.','operativiz|recobr|recuper','tecnic|trabajar|herramienta'],
+['Para *Lacan* es una *resistencia del analista*: no se interviene *de yo a yo*, porque la relación es *de a tres*, con la palabra como terceridad.','yo a yo|ego a ego|de a (tres|3)|tercer|resistencia','simbolic|obstaculo'],
+['Para *Korman* es *imposible borrarnos como sujetos*: habla de *transferencias cruzadas*.','transferencias cruzadas|borrar','reciproc|implicad'],
+['Korman mantiene la *asimetría*: el analista interviene para *dirigir la cura*, no para dar consejos.','asimetr|dirig.{0,6} la cura|direccion de la cura','consejos']],
+['¿Qué le critica Korman a Lacan?','Que actuar siempre desde lo simbólico es un ideal utópico.'],
+{t:1,o:'“Madre suficientemente buena” y el odio en la contratransferencia son ideas de Winnicott, aunque tu apunte las trae dentro de la explicación de Paz.',k:[['madre suficientemente buena','“Madre suficientemente buena” es de Winnicott, no de Paz. Tu apunte no lo aclara.','winnicott|winicot']]}],
+['3.8',['con','paz'],'¿Qué relación hay entre la abstinencia y la contratransferencia?',[
+['La abstinencia implica *no satisfacer la demanda de amor* del paciente.','no satisfac|demanda de amor','no responder|demanda'],
+['Los dichos del paciente *activan mociones pulsionales en el analista*, que empujan a responder.','mociones|activan','siente|provoca|empuj'],
+['Hay que reconocerlo para no actuarlo: *si lo negamos, perdemos un material importante*.','material|reconoc| neg(amos|ar|a) ','darse cuenta|advertid'],
+['Por eso importan el *análisis propio*, por los *puntos ciegos*, y la *supervisión*.','puntos? ciegos?|analisis propio|propio analisis|supervision|analisis personal','analizar']],
+['¿Qué dice Paz que hay que hacer antes de usarla?','Recobrarse del involucramiento: la respuesta a lo que dice el paciente siempre nos sorprende en una primera instancia.'],{t:1}],
+['3.9',['lac'],'¿Qué es el sujeto supuesto al saber?',[
+['Es un concepto de *Lacan*.','lacan','no es de freud'],
+['El paciente *le supone un saber* al analista: lo ubica como *intérprete de su síntoma*.','supone|interprete','saber'],
+['El analista *aloja esa demanda pero no responde a ella*, no la completa.','aloja|no (la )?(responde|completa)','cree'],
+['Al final del análisis *ese lugar cae*, se destituye.',' cae|caida|destitu','final']],
+['¿De qué lado está el saber?','Del lado del paciente.']],
+['3.10',['bel'],'¿Hay transferencia en la psicosis?',[
+['*Freud* consideró que el psicoanálisis *no era aplicable* a la psicosis.','freud&&no.{0,40}(aplica|analiz|transferencia)','no (era )?(aplicable|analizable)|freud'],
+['A partir de los aportes de *Lacan*, eso *dejó de sostenerse*.','lacan','despues de freud'],
+['La transferencia debe establecerse en cualquier tratamiento: lo que *varía es la manera en que se presenta*.','varia|manera|otra forma|distint','existe| si '],
+['El riesgo es quedar en el lugar del *perseguidor*, el que sabe y goza.','perseguidor','goza|saber']],
+['¿Qué lugar propone Belucci?','El del semejante, que hace barrera al goce invasivo del Otro.'],{t:1,o:'Lo de Freud y Lacan está en tu apunte “La transferencia: tema final”, sin decir en qué texto lo plantean. El riesgo de quedar como perseguidor lo señalan Aulagnier, Soler y Belucci.'}],
+
+['4.1',['c19'],'¿Qué es la resistencia y cómo se nota en un análisis?',[
+['La resistencia es el *guardián de la represión*.','guardian','represion'],
+['Aparece a partir de la *falta de asociaciones*.','asociacion','no se le ocurre|silencio'],
+['Aparece aunque el sujeto haya ido *voluntariamente*, como el que va al *odontólogo* por un dolor de muela.','dentista|odontologo|voluntari|muela','por su cuenta|queriendo'],
+['El psicoanálisis *se basa en el trabajo con las resistencias*.','se basa|trabaj.{0,10} con','no (la|las) evita|trabaj']],
+['¿La resistencia viene del inconsciente?','No. En “Más allá del principio de placer” el inconsciente no ofrece resistencia alguna, insiste por irrumpir. Proviene de los estratos superiores que llevaron a cabo la represión.']],
+['4.2',['add'],'¿Cuáles son los cinco tipos de resistencia que distingue Freud?',[
+['Tres son del yo. Una es la *represión*.','represion','yo'],
+['Otra es la *transferencia*, que reanima una represión en la persona del analista.','transferencia','analista'],
+['La tercera del yo es la *ganancia de la enfermedad*: el síntoma se integra al yo.','ganancia|beneficio','satisfac'],
+['La del ello es la *compulsión de repetición*.','compulsion','repeticion|ello'],
+['La del superyó, *la más oscura*, brota de la *conciencia de culpa o necesidad de castigo*.','necesidad de castigo|culpa','castigo|superyo']],
+['¿Cómo se trabaja la del ello?','Con la reelaboración, un trabajo análogo al del duelo, que permite ligar cantidades de angustia.'],{t:1}],
+['4.3',['map'],'¿Cómo llega Freud a pensar que hay algo más allá del principio de placer?',[
+['Por las *neurosis de guerra*: los sueños reconducen una y otra vez a la *situación traumática*.','guerra','suenos|traumatic'],
+['Por el juego del *fort-da*: el niño repite de manera activa la partida de la madre.','fort|carretel','nieto|juego'],
+['En análisis se repiten vivencias que *no contienen ninguna posibilidad de placer*.','ninguna posibilidad|nunca (fueron|dieron|tuvieron)|no.{0,20}placer','displac'],
+['Esa repetición busca *ligar lo no ligado*.','ligar|ligad','tramitar|dominar']],
+['¿A qué concepto lo lleva?','A la compulsión de repetición y, desde ahí, a la pulsión de muerte.'],{t:1}],
+['4.4',['rrr','map'],'¿Qué diferencia hay entre la repetición de 1914 y la de 1920?',[
+['En *1914* se repite *lo reprimido*.','reprimid','1914'],
+['Eso genera *displacer para la conciencia pero placer para el inconsciente*.','displacer','placer'],
+['En *1920* se repite *aquello que no se inscribió, lo no ligado*.','no (esta )?ligad|no se (inscribio|ligo)|no inscri','1920|ligad|inscri'],
+['Es la *compulsión de repetición*, más allá del principio de placer.','compulsion','mas alla']],
+['¿Qué cambia en la intervención?','No basta con comunicarle al enfermo las interpretaciones: es necesaria la construcción.']],
+['4.5',['map'],'¿Cómo define Freud el trauma en 1920?',[
+['Es el efecto de un *hecho sorpresivo* que irrumpe por su *intensidad*.','sorpres|intens','inesperad|fuerte'],
+['Rompe con la *protección antiestímulo* del aparato psíquico.','anti ?estimulo|proteccion','barrera|rompe'],
+['Deja al yo *sin ningún tipo de recursos* para afrontarlo.','sin.{0,20}recurso','desborda|no puede'],
+['La tarea pasa a ser *ligar psíquicamente* los volúmenes de excitación.','ligar|ligando|ligad','dominar|tramitar']],
+['¿Qué es el terror?','La falta de apronte angustiado, la última trinchera de la protección antiestímulo.'],
+{o:'Apronte angustiado (1920) es estar preparado, lo contrario del terror. No es la expectativa angustiada, que es el síntoma nuclear de la neurosis de angustia (1895). Tu apunte de pánico usa “apronte” para lo segundo.'}],
+['4.6',['yoe'],'¿Qué es la reacción terapéutica negativa?',[
+['El estado del paciente *empeora* cuando se le comunica que *el tratamiento marcha bien*.','empeora','peor|retrocede'],
+['Prevalece la *necesidad de estar enfermo*.','necesidad de (estar )?(la )?enferm','estar enfermo|no.{0,15}curarse'],
+['Hay un *sentimiento inconsciente de culpa*, de carácter mudo: no se siente culpable, *se siente enfermo*.','sentimiento.{0,18}culpa|culpa (inconsciente|muda)|se siente enferm','culpa'],
+['El paciente *no quiere renunciar al castigo del padecer*.','castigo','padec|sufr'],
+['Para Freud es *el obstáculo más poderoso* que se puede encontrar en la clínica.','obstaculo','resistencia']],
+['¿Cómo corrige Freud “sentimiento inconsciente de culpa”?','En “El problema económico del masoquismo” (1924) lo reemplaza por “necesidad de castigo”: los sentimientos pertenecen al yo y no pueden ser inconscientes.'],
+{t:1,o:'“Los que fracasan al triunfar” es una figura de otro texto de Freud, de 1916. Se relaciona por la culpa, pero no es lo mismo, aunque tu apunte las junte.',k:[['fracasa.{0,12} triunf','“Los que fracasan al triunfar” es de otro texto de Freud, de 1916. Tu apunte lo mezcla con la reacción terapéutica negativa.']]}],
+['4.7',['mas'],'¿Qué relación hay entre la resistencia del superyó y el masoquismo moral?',[
+['Al *sadismo del superyó* le corresponde el *masoquismo del yo*.','sadi','severi|cruel'],
+['Se juntan en la *necesidad de castigo*.','necesidad de castigo','castigo|culpa'],
+['En el masoquismo moral importa *el padecer como tal*, no quién lo ejerce.','padecer','sufr|no importa quien'],
+['En la clínica aparece como *reacción terapéutica negativa*.','reaccion terapeutica','empeora']],
+['¿Por qué cuestiona el principio de placer?','Porque la meta de ese principio es evitar el displacer, y acá se lo busca.'],
+{t:1,o:'Tu apunte llama masoquismo secundario a lo que no puede expulsarse. Lo habitual es al revés: lo que queda ligado adentro es el primario o erógeno, y el secundario es el sadismo que vuelve hacia el yo. Confirmalo en las primeras páginas del texto.'}],
+['4.8',['mas'],'¿Cuáles son los tres masoquismos que describe Freud?',[
+['*Erógeno*: primario, constitutivo de todo ser humano. Es el *placer de recibir dolor*.','erogeno','placer.{0,25}dolor|primario'],
+['*Femenino*: una *posición pasiva*, el disfrute en el sometimiento al otro.','femenino','pasiv|somet'],
+['*Moral*: un *sentimiento de culpa inconsciente*, ligado al superyó.',' moral','culpa|superyo|castigo']],
+['¿Cuál importa más en la clínica?','El moral, porque determina la reacción terapéutica negativa, el mayor de los peligros para el tratamiento.'],
+{t:1,o:'El erógeno es la base de los otros dos. El ejemplo de tu apunte, alguien que disfruta de padecer en el acto sexual, se parece más al femenino.'}],
+['4.9',['yoe'],'¿Cómo se forma el superyó?',[
+['Es el *heredero del complejo de Edipo*.','heredero','edipo'],
+['Las legalidades que provenían del exterior son *internalizadas* por *identificación*.','identificacion|internaliz|introyect|interioriz','adentro'],
+['Hereda la *ambivalencia*: el *amor y el odio* frente al objeto.','ambivalen|odio','amor'],
+['Presenta una *doble cara*: *regula la pulsión* y a la vez *prohíbe de manera severa*.','doble cara|dos caras|regula','prohib|sever']],
+['¿Padres más severos dan un superyó más severo?','No necesariamente. En “El malestar en la cultura” Freud suma factores del entorno y filogenéticos.']],
+['4.10',['mal'],'¿De dónde viene el sentimiento de culpa según Freud?',[
+['Primero, de la *angustia frente a la autoridad*: el temor a *perder el amor*.','autoridad','(perder|perdida).{0,10}amor'],
+['Después, de la *angustia frente al superyó*, que es la *angustia de la conciencia moral*.','superyo|conciencia moral','adentro'],
+['Ante el superyó *no puede ocultarse nada*, porque opera sobre nuestros *pensamientos*.','ocult|pensamiento','deseo|intencion'],
+['La conciencia moral *reclama cada vez más renuncias*.','cada vez mas|mas renuncia','renuncia|exige']],
+['¿Hace falta haber hecho algo malo?','No. Con el superyó la culpa puede ser producto de un hecho acontecido o de una mera intención.'],{t:1}],
+['4.11',['c31'],'¿Cuáles son los tres amos del yo, y qué angustia corresponde a cada uno?',[
+['El yo sirve a *tres severos amos*: el *mundo exterior, el ello y el superyó*.','mundo exterior&& ello ','amos|realidad'],
+['Ante el mundo exterior siente *angustia realista*.','realista','real'],
+['Ante el superyó, *angustia moral*.','moral','conciencia'],
+['Ante el ello, *angustia neurótica*.','neurotica','pasiones']],
+['¿La angustia es causa o efecto de la represión?','En la primera teoría era producto de la represión. En la Conferencia 32 es la angustia la que crea la represión, y no al revés.']],
+['4.12',['rrr'],'¿Qué quiere decir “recordar, repetir y reelaborar”?',[
+['El paciente *no recuerda* lo olvidado y reprimido, sino que *lo actúa*.','actua|accion','no recuerda'],
+['La repetición es *su manera de recordar*.','(manera|forma|modo) de recordar','repite|repeticion'],
+['Esa repetición es la *transferencia del pasado olvidado* sobre el médico.','transferencia','medico|analista'],
+['Al *reelaborar la resistencia*, el sujeto puede *dejar de repetir*.','resistencia|dej.{0,6} de repetir','elabor']],
+['¿El analista arma la síntesis?','No: favorece la descomposición. La psicosíntesis se consuma sola y con el tiempo.'],{o:'Tu apunte pone la psicosíntesis en este texto, pero Freud la discutiría en “Nuevos caminos de la terapia psicoanalítica” (1919). Confirmalo.'}],
+
+['5.1',['cea'],'¿Qué diferencia hay entre interpretación y construcción?',[
+['La interpretación se realiza sobre *un elemento singular del material*.','elemento','sueno|fallido|ocurrencia|fragmento'],
+['En la construcción se le presenta al analizado *una pieza de su prehistoria olvidada*.','prehistoria|pieza','historia|olvidad'],
+['Es un trabajo análogo al del *arqueólogo*.','arqueolog','reconstru'],
+['Es una *labor preliminar*, un *punto de partida*: se espera que el sujeto traiga nuevos recuerdos.','preliminar|punto de partida','nuevos recuerdos']],
+['¿Para qué se usa la construcción en la psicosis?','Para ubicar al paciente en relación a su historia nunca escrita, con el fin de sostenerlo.'],{t:1}],
+['5.2',['cea'],'¿Cómo sabe el analista si una construcción es correcta?',[
+['El *“sí” y el “no”* del paciente *nunca son inequívocos*.','inequivoc','el si |el no |si y (el )?no |si o no'],
+['Hay que mirar los *efectos a posteriori*: lo que el paciente dice y lo que hace.','a posteriori|efecto','despues'],
+['*Solo la continuación del análisis* puede decidir si es correcta.','continuacion','sigue|seguir|avanza'],
+['Si estamos errados, la mayoría de las veces *resulta inocua*: es una *pérdida de tiempo*.','inocu|perdida de tiempo','no hace|no pasa|tiempo|dano']],
+['¿El “no” es siempre resistencia?','No. Freud busca distanciarse de la idea de que el analista siempre tiene la razón.'],{t:1}],
+['5.3',['cea'],'¿Por qué Freud compara al analista con un arqueólogo, y dónde termina la comparación?',[
+['Los dos trabajan *a partir de restos*: uno levanta paredes desde *restos de muros*, el otro extrae conclusiones de las formaciones del inconsciente.','restos','reconstru'],
+['Para el arqueólogo la construcción es el *punto de llegada*.','llegada| meta ','final| fin '],
+['Para el psicoanálisis es el *punto de partida*, una *labor preliminar*.','punto de partida|preliminar','comienzo|inicio']],
+['¿Qué le toca hacer a cada uno en el análisis?','Al analizado, recordar lo que vivenció y reprimió. Al analista, construir lo olvidado.']],
+['5.4',['mlr'],'¿Qué es la interpretación para Milanese?',[
+['Es la *intervención específica del analista*, su *acto*.','especific| acto','intervencion'],
+['Apunta a *romper aquello que el sujeto trae* para generar *un efecto novedoso*.','romper|novedos|apertura','nuevo|movimiento'],
+['Requiere que la *transferencia* esté establecida: si no, el analizante *no escuchará nada*.','transferencia','no escucha'],
+['Al final debe *desmontar la transferencia* y *destituir* el lugar del sujeto supuesto al saber.','desmontar|destitu','supuesto al saber|final']],
+['¿Por qué hay que desmontarla?','Para que el paciente pueda hacer un movimiento donde ya no necesite la referencia del analista.']],
+['5.5',['mlr'],'¿Qué tiene en cuenta el analista antes de intervenir en la neurosis?',[
+['La *singularidad del paciente*.','singular','cada paciente|unico'],
+['Su *diagnóstico*.','diagnostic','estructura'],
+['El *momento del tratamiento*.','momento','etapa'],
+['*No hay un manual*: las intervenciones se realizan *desde lo que el paciente diga*.','manual|lo que (el paciente )?(dice|diga)|reglas preestablecidas','receta|regla|unica forma']],
+['¿Qué es lo que no cambia?','La posición del analista: escucha parejamente flotante, abstinencia y neutralidad.']],
+['5.6',['rrr'],'¿Por qué el analista no le da el sentido al paciente?',[
+['El sentido no es de su potestad: *el saber está en el paciente*.','saber','potestad|lado del paciente'],
+['El analista favorece la *descomposición*; la *psicosíntesis se consuma sola* y con el tiempo.','descompo|sintesis','con el tiempo'],
+['Su rol es ser el *guardián de la asociación libre*.','guardian','asociacion'],
+['Comunica algo cuando el paciente está *próximo a hacer esa conclusión*.','proxim','conclusion|a punto|por llegar|cerca']],
+['¿Qué pasa si se adelanta?','Da un sentido que no es del paciente, y eso cierra las asociaciones.'],
+{o:'Dos cuidados. Tu apunte pone la psicosíntesis en el texto de 1914, pero Freud la discutiría en “Nuevos caminos de la terapia psicoanalítica” (1919): confirmalo. Y lo de comunicar cuando el paciente está próximo sale del apunte que mezcla las conferencias 27 y 28 con el “Esquema del psicoanálisis”.'}],
+
+['6.1',['nyp','la3'],'¿Qué diferencias hay entre neurosis y psicosis?',[
+['Para *Freud*, en 1924, la neurosis es un conflicto *entre el yo y el ello*.',' ello ','pulsion|deseo'],
+['La psicosis, un conflicto *entre el yo y la realidad*.','realidad','mundo'],
+['La neurosis es una *huida* de la realidad; la psicosis se propone *transformarla*.','huida|huye|huir|transform','escap|cambiar'],
+['Para *Lacan*, en la neurosis opera la *represión* y en la psicosis la *forclusión del Nombre del Padre*.','forclu','represion|nombre del padre'],
+['En la psicosis hay *certeza* y falta el significante que permite *metaforizar*.','certeza|metafor','delirio']],
+['¿Se puede pasar de una estructura a la otra?','Para Lacan no: piensa la estructura como un conjunto cerrado, que no admite pasaje.'],{t:1}],
+['6.2',['la3'],'¿Qué función cumple el Nombre del Padre y qué pasa cuando falta?',[
+['Es un *significante primordial* que *inicia la cadena* de significantes.','primordial|cadena','ordena|significante'],
+['*Separa a la madre del niño* e *instala la falta*, condición para que haya *deseo*.','separa|falta.{0,30}deseo|instala la falta','deseo|limite|tercer'],
+['Cuando falta, el significante toma *estatuto de signo*: se vuelve *rígido*, sin lugar para la metáfora.',' signo|rigid','metafora'],
+['El sujeto queda en lugar de *objeto de goce* del otro.','goce','objeto']],
+['¿Qué quiere decir que está forcluido?','Que nunca se inscribió en lo simbólico, y en consecuencia retorna en lo real.']],
+['6.3',['sch'],'¿Por qué Freud dice que el delirio es un intento de curación?',[
+['Primero *se sustrae la libido del mundo exterior*, en un proceso *silencioso*.','silencios|sustrae|retira','libido'],
+['El delirio intenta *reinvestir la realidad*: es una *restitución*.','reinvest|restitu','reconect|volver a|realidad'],
+['Funciona como un *parche frente al agujero* y es *ruidoso*.','parche|ruidos','agujero'],
+['Es una *reacción saludable*, distinta de lo que sostenía la *psiquiatría de la época*.','saludable| sana|psiquiatria','curacion|curar']],
+['¿Qué agrega Élida Fernández?','Que siempre es un intento fallido, porque ubica al sujeto como objeto de goce del Otro.'],
+{o:'Tu apunte no dice en qué texto lo plantea. Esta idea es la del caso Schreber (1911), que está en el programa de 2023. Confirmalo.'}],
+['6.4',['la3','aul','so1','fer','bel'],'¿Qué posición conviene que tome el analista en la psicosis? Nombrá al menos tres autores.',[
+['*Lacan*: *secretario del alienado*, que toma el discurso *al pie de la letra*.','secretario','pie de la letra'],
+['*Piera Aulagnier*: una *escucha invistiente*, para probarle que puede estar en *otro lugar* que el de perseguidor.','invisti|investi','otro lugar'],
+['*Soler*: *testigo*, con un *silencio de abstención*.','testigo|silencio de abstencion','silencio'],
+['*Élida Fernández*: *semejante*, que otorga *ortopédicamente* lo que el psicótico no tiene por estructura.','fernandez&&semejante|ortopedic','ortopedic'],
+['*Belucci*: *semejante* y *destinatario* del testimonio, desde una posición de *ignorancia*.','bel(l)?uc&&semejante|destinatario|ignorancia','destinatario|ignorancia']],
+['¿Qué tienen en común?','Ninguno interpreta, y todos evitan quedar como el Otro que sabe y goza.'],{t:1,min:3}],
+['6.5',['so1'],'¿Qué intervenciones propone Soler en la psicosis?',[
+['El *silencio de abstención*: el analista como *testigo*, al que no se le supone un saber.','silencio|testigo','no interpreta'],
+['La *orientación del goce* en su vertiente *limitativa*: una *prótesis de la prohibición faltante*, que acota.','limitativa|protesis','limite|acota'],
+['Y en su vertiente *positiva*: *alentar* algo que el propio paciente expresa.','positiva|alentar|alienta','apoya'],
+['El analista *alterna* entre el silencio testigo y el *apuntalamiento del límite*.','altern|vacilacion|apuntal','las dos']],
+['¿En qué se diferencia de la sugestión?','En que se fundamenta en el discurso del propio sujeto.'],{t:1}],
+['6.6',['fer'],'¿Qué tres intervenciones propone Élida Fernández en la psicosis?',[
+['Las que apuntan al *tejido de lo imaginario* y *prestan representación*: funcionan como un *espejo*.','representacion|espejo','imaginari'],
+['Las que sitúan el *adentro-afuera* como construcción de una *intimidad*.','adentro|intimidad','limites'],
+['Las que operan como *separación del Otro* y sirven como *negación*: que pueda *decir no*.','negacion|decir (que )?no','separa']],
+['¿Qué hay que tener en cuenta antes de intervenir?','De qué psicótico se trata, en qué momento de la psicosis se encuentra y en qué momento de la transferencia.'],{t:1}],
+['6.7',['so1','la3'],'¿Por qué no se interpreta en la psicosis?',[
+['Porque falta el *significante que permite metaforizar*.','metafor','significante'],
+['Porque *solo puede interpretarse un goce que ha sido reprimido*, y acá hay forclusión.','reprimid|forclu','represion'],
+['Y porque hay una *certeza inquebrantable*: no se la cuestiona, se intenta *acotarla*.','certeza|acota','cuestiona']],
+['¿Entonces qué se usa?','Construcción, silencio de abstención, límites y prestar representaciones, entre otras.']],
+['6.8',['bel'],'¿Cuáles son las tres dimensiones del Otro que distingue Belucci?',[
+['*Otro del goce*: absoluto, tiene el saber. Quien lo encarna se convierte en el *perseguidor*.','otro del goce','perseguidor|goce'],
+['*Otro destinatario*: frente a él el sujeto logra producir un *testimonio* de su padecimiento.','destinatario','testimonio'],
+['*Otro semejante*: *vaciado de goce* y por ende más amable.','semejante','amable']],
+['¿Desde cuál conviene trabajar?','Desde el semejante, que hace barrera al goce invasivo del Otro. La charla es la modalidad privilegiada.']],
+['6.9',['bel'],'¿Para qué sirve la construcción en la psicosis, según Belucci?',[
+['Para la *localización de circunstancias*: introducir *coordenadas* a las que el sujeto pueda remitirse.','localizacion|coordenadas|circunstancia','ubicar'],
+['Para producir un *relato* de algo de la historia que *nunca se inscribió*.','relato|nunca se inscribio','historia'],
+['También hay *intervenciones en acto*: una dimensión negativa, *poner límites*, y una positiva, *ofrecer otros caminos*.','en acto|caminos','limites']],
+['¿Es lo mismo que en la neurosis?','No. En la neurosis se apunta a deconstruir lo construido; en la psicosis la construcción sostiene al paciente.']],
+['6.10',['fer'],'¿Qué es una estabilización en la psicosis? ¿Qué tipos distingue Fernández?',[
+['Es la posibilidad de *encontrar recursos para no enloquecer*: un *tope* que le ponga un límite al goce.','enloquec|tope','recursos|limite'],
+['Las que dan *consistencia* al sujeto, de forma tal que *nunca se desencadena*.','consistencia|(nunca|no) se desencaden','desencaden'],
+['Las *espontáneas*, en las que se *apacigua* y mantiene guardado su delirio.','espontane|apacigu','delirio'],
+['Las que son *efecto de la transferencia*, donde aparece *algo nuevo*.','transferencia|algo nuevo','tratamiento|analista']],
+['¿Es lo mismo que el sinthome?','No. El sinthome opera a modo de un cuarto nudo: es una operación más compleja.']],
+['6.11',['mi5'],'¿Qué se hace si en las entrevistas sospechás una psicosis no desencadenada?',[
+['Se presta atención a los *fenómenos elementales*.','elemental','senales|signos'],
+['*No se lo admite* en el *dispositivo analítico tradicional*.','admit|dispositivo|rechaz','no.{0,15}(tom|trat)'],
+['Porque *el análisis puede desencadenarlo*.','desencaden','riesgo']],
+['¿Entonces no se trata a los psicóticos?','Sí, con otra posición del analista y otras intervenciones. Lo que se evita es el dispositivo clásico antes del desencadenamiento.']],
+
+['7.1',['hei'],'¿Qué es la clínica de bordes según Heinrich?',[
+['Son cuadros que *no cuadran con las neurosis clásicas ni con las psicosis*.','no (cuadran|encajan|entran)|ni.{0,25}psicosis','psicosis'],
+['Se trata del *borde real de las neurosis*.','borde real','neurosis'],
+['No llegan *representados por su síntoma* ni *articulando una pregunta*: aparecen pasajes al acto, anorexias, delirios.','pregunta|representad','sintoma|anorexia'],
+['Tienen en común la *falta de confianza en el significante*.','confianza','significante|palabra']],
+['¿En qué se diferencian de la neurosis?','Hay una ausencia de las formaciones del inconsciente y el trauma no está reprimido.'],{t:1}],
+['7.2',['hei'],'¿Qué tres niveles propone Heinrich para leer la clínica de bordes?',[
+['*Dificultades en la transferencia*: no confían en un Otro dispuesto a escucharlos.','transferencia','confia'],
+['*Trauma infantil no reprimido*: el dolor es *actual*.','no.{0,15}reprimid|trauma','actual|dolor'],
+['*Acting out*, casi como *forma de vida*.','acting','impulsi|accion']],
+['¿Qué proceso predomina?','El proceso primario por sobre el proceso secundario.'],{t:1}],
+['7.3',['hei'],'¿Qué mecanismo explica los casos de borde?',[
+['El *Nombre del Padre está inscripto*: no es una psicosis.','inscri|no es (una )?psicosis','nombre del padre'],
+['Hay una *forclusión local o parcial*, que cae sobre otro significante de la cadena.','local |parcial','forclu'],
+['Genera una *ruptura en el tejido simbólico* y el fenómeno aparece *en lo real*.','tejido|en lo real','ruptura|rompe'],
+['Se explica por un déficit en el *narcisismo* y en el *estadio del espejo*: falta o está en exceso el Otro que dice *“ese sos vos”*.','espejo|narcisismo','reconoce']],
+['¿Por qué cuestiona la teoría de las estructuras?','Porque Lacan piensa la estructura como un conjunto cerrado, que no admite pasaje.'],
+{o:'Aclará siempre de qué forclusión hablás: la del Nombre del Padre (psicosis), la local o parcial (bordes) o la que Iunger ubica en el pasaje al acto. Y no uses “la no inscripción del 0” si no podés explicarla.'}],
+['7.4',['hei','map'],'¿Qué relación hay entre “Más allá del principio de placer” y la clínica de bordes?',[
+['Heinrich retoma el *fort-da*: el niño repite *de manera activa lo que vivió pasivamente* para elaborarlo.','fort','juego|activ'],
+['En los bordes *la renuncia pulsional funciona*, pero hay una *falla en la elaboración psíquica*.','elaboracion|simbolizacion','renuncia'],
+['El *trauma queda en un estado actual*: no hay forma de representarlo.','actual','sin (ligar|represent)'],
+['Falta el *juicio del Otro*, que interpreta lo que el niño ha dicho.','juicio','interpret']],
+['¿Qué resistencia aparece en primer plano?','La del ello, la compulsión de repetición.'],{t:1}],
+['7.5',['ula'],'¿Cómo se trabaja con un paciente de borde, según Ulanosky?',[
+['El *encuadre clásico* es puesto en cuestión: exigen *respuestas in situ*.','encuadre|in situ','flexib'],
+['La *paciencia del analista* importa más que las interpretaciones.','paciencia','esperar'],
+['Se trata de *crear representaciones* con las que el yo adquiera *consistencia*, no de deconstruir.','representacion|consistencia','constru'],
+['Hay que prestar atención a la *contratransferencia*: enojo, impotencia, sentimientos de rescate.','contratransfer','enojo|impotencia|rescate']],
+['¿Dónde ubica el origen?','En la temprana infancia: fueron privados de una mirada o de un discurso que les devuelva una imagen cohesiva.'],
+{t:1,o:'Ulanosky dice que es más un trabajo terapéutico que analítico. Si te lo repreguntan: se flexibilizan el encuadre y la técnica, no la escucha.'}],
+['7.6',['iun'],'¿Qué diferencia hay entre acting out, pasaje al acto y pasar al acto?',[
+['El acting out es una *escena que se sostiene*, un *llamado de atención* para que el analista lo lea.','se sostiene|llamado|llamada|lo lea|mostracion','mensaje|analista'],
+['En el pasaje al acto el sujeto, *identificado al objeto como desecho*, *se cae de la escena*.','cae|desecho|aniquil','sale de la escena'],
+['El pasar al acto es un *cambio de posición subjetiva* respecto al fantasma: hay *efecto de sujeto*.','posicion subjetiva|cambio de posicion|efecto de sujeto','deseo']],
+['¿Un acting out puede terminar en pasaje al acto?','Sí, si no se trabaja con él.'],
+{t:1,o:'Iunger dice que solo après-coup se distingue pasar al acto de pasaje al acto, y también que el pasaje al acto se ve venir. Si te lo marcan: se interviene por el riesgo, sin esperar la certeza.'}],
+['7.7',['iun'],'¿Qué puede hacer el analista frente al riesgo de un pasaje al acto?',[
+['*No hay que esperar la configuración completa* de la escena.','no.{0,15}esperar|configuracion','antes'],
+['A través de su *preocupación* se muestra como un *Otro barrado*.','barrado|preocupa','otro absoluto|le falta'],
+['Debe *sostener la transferencia*: la *mirada*, la *voz*, el *teléfono* por fuera de la sesión.','telefono|voz|mirada|sost.{0,18}transferencia','llam'],
+['Se trata de que *la palabra recupere su eficacia*: hablar del pasaje al acto en vez de llevarlo a cabo.','eficacia|palabra','hablar']],
+['Dame un ejemplo de maniobra.','Pedirle al analizante que lo llame a su teléfono personal, o ser él quien lo llama.'],{t:1}],
+['7.8',['hei'],'¿En qué se diferencia el acting out que describe Lacan del que aparece en los bordes?',[
+['Para *Lacan* es una *llamada de atención* allí donde el analista *ha fallado en su función de corte*.','funcion de corte|llama.{0,6} de atencion','falla|fallo'],
+['Es una respuesta que *se produce en análisis*: una *transferencia sin análisis*.','sin analisis|(en|dentro del?) (el )?analisis','responde|respuesta'],
+['En los bordes aparece *fuera del análisis*, casi como *forma de vida*.','fuera|forma de vida|modo de vida','impulsi'],
+['Ahí lo que falló *no fue el analista sino el Otro instituyente*.','instituyente','madre|primeros cuidados|no fue el analista']],
+['¿Qué salidas tiene un acting out en análisis?','Pasaje al acto, o entrada en lo simbólico del análisis.'],{}],
+['7.9',['gar'],'¿Qué es la urgencia subjetiva para Garro?',[
+['No es la *urgencia médica*, donde manda el *tiempo cronológico*: responde a cada quien y *no puede universalizarse*.','cronologic|universaliz|medica','cada (sujeto|uno|quien)'],
+['Las *formaciones del inconsciente* dejaron de sostener al sujeto, que queda *sin salida, sin recursos*.','sin (salida|recursos)|formaciones del inconsciente','sost'],
+['Se pierde el *sentido de la vida*, que se torna *insoportable*.','sentido|insoportable','no aguanta'],
+['En la neurosis es una *vacilación fantasmática*; en la psicosis, un momento de *desencadenamiento*.','vacilacion|desencaden','fantasma']],
+['¿Toda angustia implica una urgencia?','No.'],
+{t:1,o:'La definición de Lacan que está en mayúsculas en tu apunte termina raro (“al que nada le divierte”). No la digas textual sin confirmarla.',k:[['nada le divierte','Esa definición atribuida a Lacan no la pudimos verificar. Mejor no decirla textual.']]}],
+['7.10',['gar'],'¿Cómo interviene un analista en una urgencia?',[
+['La dirección va *del hacer al decir*: reemplazar la acción posible por el decir.','del hacer al decir|hacer.{0,10}decir','que hable|hablar|palabra'],
+['Introduce un *tiempo de espera*, para evitar la descarga en una acción.','espera','pausa|tiempo'],
+['*Aloja la angustia* desde la *amabilidad* y *flexibiliza el encuadre*.','aloja|amab|flexibil','contener|recibe'],
+['Sitúa el *punto de quiebre*: la *coyuntura dramática* que rodea el desencadenamiento.','quiebre|coyuntura','por que ahora|momento']],
+['¿A qué se apunta después?','A que la urgencia se transforme en una demanda de análisis.'],{t:1}],
+['7.11',['pan'],'¿Cómo piensa Belucci el ataque de pánico?',[
+['No es una estructura psíquica en particular: es *transestructural*.','transestructural|trans estructural','cualquier estructura|no es una estructura'],
+['Coincide con el *ataque de angustia* de Freud, y el cambio de denominación *no es neutro*.','ataques? de angustia|neutr','freud|nombre'],
+['Es una excitación *no ligada psíquicamente*, que se tramita a través de *lo somático*.','ligad|somatic','cuerpo'],
+['En la angustia la referencia es la *sexualidad*; en el pánico, *la muerte*.','muerte','sexualidad']],
+['¿Qué hace el analista?','Interroga los usos subjetivos del ataque de pánico y apunta a que esa pura cantidad pueda situarse a través de la palabra.'],
+{o:'Belucci habla de una caída del Nombre del Padre a nivel epocal. No es la forclusión de la psicosis.'}]
+];
+/* ¿Quién lo dijo? */
+const F=[
+['El análisis termina cuando analista y paciente ya no se encuentran en la sesión de trabajo.','ati'],['Lo que no termina de resolverse es la roca dura de la castración.','ati'],['La operación genuina de la terapia es robustecer al yo.','ati','c31'],
+['El fin de análisis no equivale al fin de la neurosis.','kor'],['Siniestrar: hacer que lo propio comience a devenir extraño.','kor'],['La neurosis de salida es una neurosis “al temple analítico”.','kor'],['No hay renacimiento del sujeto sino recomposición del mosaico identificatorio.','kor'],
+['La manera en la que el neurótico termina su análisis decide su curación.','nas'],['Se trata de crear la angustia para resolverla.','nas'],['El analista funciona como testigo simbólico de una prueba que el sujeto debe cumplir solo.','nas'],['El deseo neurótico es un deseo de angustia.','nas'],
+['La transferencia es el motor del tratamiento. Cada uno establece en su vida amorosa un clisé.','din'],['Si la paciente estuviese verdaderamente enamorada, se curaría rápidamente para poder estar con él.','amo'],
+['El paciente no recuerda lo reprimido: lo actúa.','rrr'],['La repetición es la manera que tiene el paciente de recordar.','rrr'],
+['Escuchar con atención parejamente flotante y no tomar apuntes.','con','ini'],['Las primeras entrevistas deben ser breves, para que no se instale la transferencia antes del diagnóstico.','ini','con'],
+['El psicoanálisis no se resiste a la psiquiatría: deberían trabajar en conjunto.','c16'],['Los síntomas son ricos en sentido, y ese sentido está relacionado con la vida del sujeto.','c17'],['La resistencia es el guardián de la represión.','c19'],['El paciente se resiste como el que va al odontólogo por un dolor de muela.','c19'],
+['Dos fuerzas opuestas se reconcilian en el síntoma: es una formación de compromiso.','c23'],['La neurosis se explica por predisposición por fijación libidinal más un vivenciar accidental.','c23'],
+['La transferencia tiene dos vertientes, una positiva y una negativa.','c27','din,c28'],['Se reemplaza el influjo sugestivo directo, porque la hipnosis no es confiable.','c28'],
+['El yo debe servir a tres severos amos.','c31','yoe'],['Es la angustia la que crea la represión, y no al revés.','c32','add'],
+['El juego del fort-da: el niño repite activamente la partida de la madre.','map'],['El sueño traumático busca ligar lo no ligado.','map'],
+['El paciente empeora cuando se le dice que el tratamiento marcha bien: prevalece la necesidad de estar enfermo.','yoe','mas'],['Los vasallajes del yo: está sometido a tres servidumbres.','yoe','c31'],
+['Reemplaza “sentimiento inconsciente de culpa” por “necesidad de castigo”.','mas','yoe'],['Existen tres clases de masoquismo.','mas'],
+['Hay cinco tipos de resistencia: tres del yo, una del ello y una del superyó.','add'],['La cultura funciona a modo de un superyó social.','mal'],['El sentimiento de culpa tiene dos orígenes: la autoridad y el superyó.','mal','yoe'],
+['Solo la continuación del análisis puede decidir si la construcción es correcta.','cea'],['El analista trabaja como el arqueólogo, pero la construcción es una labor preliminar.','cea'],
+['La psicosis es un conflicto entre el yo y la realidad.','nyp'],['En la psicosis hay forclusión del Nombre del Padre.','la3'],['El analista no debe intervenir de ego a ego: la relación en análisis es de a tres.','la1'],
+['Hay un uso técnico de la contratransferencia: se trata de operativizarla.','paz'],['Paciente y analista están implicados en transferencias cruzadas.','ko2'],
+['El analista debe evaluar si puede investir el discurso del paciente.','aul'],['Una escucha invistiente, para que el psicótico sospeche que hay una relación distinta de la ya vivida.','aul'],
+['Avaluación clínica, localización subjetiva e introducción al inconsciente.','mi5'],['Se debe rechazar la demanda de análisis de un prepsicótico.','mi5'],
+['El silencio de abstención coloca al analista como testigo.','so1'],['La orientación del goce puede ser limitativa o positiva.','so1'],['Es una hipótesis diagnóstica, que puede corroborarse o refutarse.','so9','rub'],
+['El diagnóstico no está de entrada: es producido en transferencia.','rub','so9'],['La sobrediagnosticación beneficia a la industria farmacéutica.','fra'],['Cada época produce subjetividades diferentes: ¿hay sujeto?','due'],
+['No responder a la demanda no es negarle un vaso de agua al paciente.','bar'],['El “pago simbólico” tiene un riesgo: que el analista goce de lo que hace el paciente.','bar'],['El paciente siempre paga algo por su análisis: paga con su goce.','ruh'],
+['Los pacientes llegan con una transferencia institucional, previa a la analítica.','gal','gam'],['Los médicos suponen en el analista un saber total, al que no debe responder.','gam'],['El chico del Hospital Ameghino, concebido por todos como un “psicótico bárbaro”.','zub'],
+['Define estabilizar con el diccionario: garantizar el valor de una moneda con un patrón.','fer'],['Se trata de instalar una negación ortopédica: que pueda decir no a la demanda del Otro.','fer'],
+['Otro del goce, Otro destinatario y Otro semejante.','bel'],['La charla es la modalidad privilegiada para trabajar como semejante.','bel'],['El ataque de pánico es transestructural, y cambiarle el nombre no es neutro.','pan'],
+['Falta de confianza en el significante: es el borde real de las neurosis.','hei'],['Con los pacientes de borde, la paciencia del analista es más importante que las interpretaciones.','ula'],
+['Pasar al acto no es lo mismo que pasaje al acto.','iun'],['A través de su preocupación, el analista se muestra como un Otro barrado.','iun'],['Nuestra dirección va del hacer al decir.','gar'],['La interpretación es la intervención específica del analista, y al final debe desmontar la transferencia.','mlr']
+];
+
+const STRAW=document.querySelector('.top svg').outerHTML,K='stroke="#8c1a42" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const FACE={h:`<circle cx="37" cy="72" r="4" fill="#5a1236"/><circle cx="61" cy="72" r="4" fill="#5a1236"/><path d="M44 78q5 5 10 0" ${K} stroke-width="3"/>`,
+b:`<path d="M32 73q5-7 10 0M56 73q5-7 10 0" ${K} stroke-width="3.2"/><path d="M42 77q7 11 14 0Z" fill="#f0436f" stroke="#8c1a42" stroke-width="2.5" stroke-linejoin="round"/>`,
+m:`<circle cx="39" cy="71" r="4" fill="#5a1236"/><circle cx="63" cy="71" r="4" fill="#5a1236"/><path d="M45 80h9" ${K} stroke-width="3"/><path d="M34 63q4-3 8-1" ${K} stroke-width="2.5"/>`,
+n:`<circle cx="37" cy="73" r="4" fill="#5a1236"/><circle cx="61" cy="73" r="4" fill="#5a1236"/><path d="M44 82q5-5 10 0" ${K} stroke-width="3"/><path d="M33 65l7-2M65 65l-7-2" ${K} stroke-width="2.5"/>`};
+const face=m=>`<svg viewBox="0 0 100 118" aria-hidden="true"><path d="M60 14 66-4l14-5" fill="none" stroke="#8c1a42" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 14 66-4l14-5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 46 29 22h42l13 24Z" fill="#ff8ab3" stroke="#8c1a42" stroke-width="3.5" stroke-linejoin="round"/><rect x="28" y="11" width="44" height="13" rx="4" fill="#f0568c" stroke="#8c1a42" stroke-width="3.5"/><rect x="16" y="46" width="68" height="66" rx="9" fill="#fffafc" stroke="#8c1a42" stroke-width="3.5"/><path d="M18 96h64v7q0 7-8 7H26q-8 0-8-7Z" fill="#ffb3cf"/><ellipse cx="28" cy="82" rx="6" ry="4" fill="#ff9dbf"/><ellipse cx="70" cy="82" rx="6" ry="4" fill="#ff9dbf"/>${FACE[m]}</svg>`;
+const HEART='<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 17C2 11 0 7 2 3.500 4 0 8 1 10 4c2-3 6-4 8-.5 2 3.500 0 7.500-8 13.500Z" fill="#f0568c"/></svg>';
+const hearts=()=>[8,24,42,60,76,90].map((x,i)=>`<span class="up" style="left:${x}%;animation-delay:${i%3*.14}s">${HEART}</span>`).join('');
+const $=i=>document.getElementById(i),KEY='final-clinica-adultos-1',bn=q=>+q[0].split('.')[0];
+const bold=s=>s.replace(/\*(.+?)\*/g,'<strong>$1</strong>');
+const norm=s=>{let t=' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')+' ';
+ [['super yo','superyo'],['icc','inconsciente'],['inconciente','inconsciente'],['conciente','consciente'],['np','nombre del padre'],['psa','psicoanalisis'],['rtn','reaccion terapeutica negativa'],['sss','sujeto supuesto al saber'],['supuesto (del |de )?saber','supuesto al saber'],['for da','fort da'],['tr','transferencia']].forEach(([a,b])=>{t=t.replace(new RegExp(' '+a+'(?= )','g'),' '+b)});
+ return t};
+const has=(t,p)=>!!p&&p.split('&&').every(x=>new RegExp(x).test(t));
+const yr=(t,y)=>new RegExp(' '+y+' | (del|en el) '+y.slice(2)+' ').test(t);
+const grade=(q,raw)=>{const t=norm(raw);return{i:q[3].map(d=>has(t,d[1])?2:has(t,d[2])?1:0),
+ s:q[1].map(k=>{const s=S[k];return{k,a:has(t,s[3]),t:s[4]?has(t,s[4]):null,y:s[2]?yr(t,s[2]):null}}),
+ w:(q[5]&&q[5].k||[]).filter(k=>has(t,k[0])&&!(k[2]&&has(t,k[2]))).map(k=>k[1])}};
+const verdict=(q,g)=>{const min=q[5]&&q[5].min,tot=min||q[3].length,ex=g.i.filter(x=>x==2).length,lo=g.i.filter(x=>x==1).length,pts=Math.min(1,(ex+lo/2)/tot),
+ au=g.s.filter(s=>s.a).length>=(min||g.s.length),tx=g.s.every(s=>s.t===null)||g.s.some(s=>s.t),src=au&&tx;
+ const v=pts>=.75&&src?'b':(ex+lo)/tot>=.5?'m':'n',r=[];
+ r.push(ex+lo?`Con los términos del texto: ${ex} de ${min?min+' autores, como mínimo':tot+' ideas'}.${lo?` Con tus palabras: ${lo}.`:''}`:'No aparecieron las ideas del texto.');
+ r.push(src?'Nombraste de dónde sale.':!au&&!tx?'No dijiste el autor ni el texto.':!au?(min?`Faltó nombrar al menos ${min} autores.`:g.s.length>1?'Faltó nombrar a todos los autores.':'Faltó el autor.'):'Faltó decir en qué texto.');
+ return{v,r:r.join(' ')}};
+
+let st={tab:'r',blk:'8',cur:'8.1',txt:'',done:{},g:null,quiz:null,ok:0,tot:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byN=n=>Q.find(q=>q[0]==n)||Q[0];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const pool=()=>st.blk=='x'?Q.filter(q=>'mn'.includes(st.done[q[0]]||'-')):st.blk=='0'?Q:Q.filter(q=>bn(q)==st.blk);
+const next=()=>{let p=pool().filter(q=>q[0]!=st.cur);if(!p.length)p=pool();if(!p.length)p=Q;
+ const f=x=>p.filter(q=>(st.done[q[0]]||'')==x),c=[f(''),f('n'),f('m'),p].find(a=>a.length);st.cur=rnd(c)[0];st.txt='';st.g=null;draw();$('txt').focus({preventScroll:true});scrollTo({top:0})};
+
+const srcLine=(s,r)=>{const m=(v,l)=>r&&v!==null?`<span class="${v?'y':'x'}">${v?'✓':'✗'} ${l}</span>`:'';
+ return `<li><strong>${s[0]}</strong>${s[1]?`, <em>${s[1]}</em>`:''}${s[2]?`, ${s[2]}`:''}.${r?` ${m(r.a,s[0].startsWith('Ley')?'ley':'autor')} ${m(r.t,'texto')} ${m(r.y,'año')}`:''}${s[5]?`<small>${s[5]}</small>`:''}</li>`};
+const drawRes=()=>{const q=byN(st.cur),g=st.g,el=$('res');el.hidden=!g;$('ans').hidden=!!g&&g.no;if(!g){el.innerHTML='';return}
+ const v=verdict(q,g),T={b:'Bien',m:'A medias',n:'No salió'},L=['✗','~','✓'],M=['Faltó. Decilo así:','La idea está, pero con tus palabras. Decilo así:','Lo dijiste con el término del texto:'];
+ if(g.no)v.v='n';
+ el.innerHTML=`<div class="verd ${v.v}">${face(v.v)}<div><h3>${T[v.v]}</h3><p>${g.no?'Leela en voz alta dos veces. Después te la vuelvo a preguntar.':v.r}</p></div>${v.v=='b'?hearts():''}</div>
+ ${g.w.map(w=>`<div class="note"><b>Ojo con algo que dijiste</b>${w}</div>`).join('')}
+ <h4>Las ideas${q[5]&&q[5].min?' (alcanza con tres autores)':''}</h4><ul class="ideas">${q[3].map((d,i)=>`<li class="s${g.no?2:g.i[i]}"><span class="ic" aria-hidden="true">${g.no?'·':L[g.i[i]]}</span><div>${g.no?'':`<div class="st">${M[g.i[i]]}</div>`}<div class="tx">${bold(d[0])}</div>${!g.no&&g.i[i]<2?`<button data-i="${i}">Sí lo dije</button>`:''}</div></li>`).join('')}</ul>
+ <h4>De dónde sale</h4><ul class="src">${g.s.map(r=>srcLine(S[r.k],g.no?null:r)).join('')}</ul>
+ <details><summary>Repregunta: ${q[4][0]}</summary><p>${q[4][1]}</p></details>
+ ${q[5]&&q[5].o?`<div class="note"><b>Para tener en cuenta</b>${q[5].o}</div>`:''}
+ <div class="row"><button class="go" id="nx">Siguiente</button><button id="again">Probar de nuevo</button></div>`;
+ st.done[q[0]]=v.v;save();drawProg()};
+const drawProg=()=>{$('prog').innerHTML=Object.keys(B).sort((a,b)=>(a==8?-1:b==8?1:a-b)).map(b=>{const l=Q.filter(q=>bn(q)==b),c=x=>l.filter(q=>st.done[q[0]]==x).length,w=x=>`<b style="width:${c(x)/l.length*100}%;background:var(--${{b:'ok',m:'mid',n:'no'}[x]})"></b>`;
+ return `<button class="bar" data-b="${b}" aria-label="${B[b]}: ${c('b')} bien, ${c('m')} a medias, ${c('n')} no salieron, de ${l.length}"><span>${B[b]}${c('b')==l.length?STRAW:''}</span><i>${w('b')+w('m')+w('n')}</i><span>${c('b')} de ${l.length}</span></button>`}).join('')};
+const draw=()=>{const q=byN(st.cur);$('blk').value=st.blk;$('meta').innerHTML=`<span>${B[bn(q)]}</span><span>${q[0]}</span>${q[5]&&q[5].t?'<span>Se tomó en parciales o finales</span>':''}`;$('q').textContent=q[2];$('txt').value=st.txt;drawRes();drawProg();save()};
+
+const opt=k=>{const s=S[k];return `<strong>${s[0]}</strong>${s[1]||'(sin título en el apunte)'}${s[2]?', '+s[2]:''}`};
+const newQuiz=()=>{let f;do{f=rnd(F)}while(st.quiz&&f[0]==st.quiz.f);const me=S[f[1]],ks=[...new Set(F.map(x=>x[1]))].filter(k=>k!=f[1]&&!(f[2]||'').split(',').includes(k)),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const same=sh(ks.filter(k=>S[k][0]==me[0])).slice(0,2),rest=sh(ks.filter(k=>!same.includes(k)&&S[k][0]!=me[0])).slice(0,3-same.length);
+ st.quiz={f:f[0],k:f[1],o:sh([f[1],...same,...rest]),p:null};drawQuiz();save()};
+const drawQuiz=()=>{const z=st.quiz;$('score').textContent=st.tot?`Van ${st.ok} de ${st.tot}.`:'Elegí de qué texto sale cada idea.';$('ph').textContent=z.f;
+ $('opts').innerHTML=z.o.map(k=>`<button data-k="${k}" ${z.p?'disabled':''} class="${z.p?(k==z.k?'good':k==z.p?'bad':''):''}">${opt(k)}</button>`).join('');
+ if(!z.p){$('why').innerHTML='';return}
+ const s=S[z.k],o=F.find(x=>x[1]==z.p);
+ $('why').innerHTML=`<div class="verd ${z.p==z.k?'b':'n'}">${face(z.p==z.k?'b':'n')}<div><h3>${z.p==z.k?'Sí':'No'}</h3><p>Lo dice <strong>${s[0]}</strong>${s[1]?`, en <em>${s[1]}</em>`:''}${s[2]?`, ${s[2]}`:''}.${s[5]?' '+s[5]:''}</p>${z.p!=z.k?`<p>Lo que sí sale del que elegiste: “${o[0].replace(/\.$/,'')}”.</p>`:''}</div>${z.p==z.k?hearts():''}</div>`};
+const drawList=()=>{const f=norm($('find').value).trim(),hit=q=>!f||norm([q[0],q[2],...q[3].map(d=>d[0]),...q[4],...q[1].map(k=>S[k].slice(0,3).join(' '))].join(' ')).includes(f);
+ const h=Object.keys(B).sort((a,b)=>(a==8?-1:b==8?1:a-b)).map(b=>{const l=Q.filter(q=>bn(q)==b&&hit(q));return l.length?`<h3>${B[b]}</h3>`+l.map(q=>`<details><summary>${q[0]} ${q[2]}</summary>${q[3].map(d=>`<div class="tx">${bold(d[0])}</div>`).join('')}<ul class="src">${q[1].map(k=>srcLine(S[k])).join('')}</ul><p style="padding-top:10px"><strong>${q[4][0]}</strong> ${q[4][1]}</p>${q[5]&&q[5].o?`<div class="note" style="margin:0 0 12px"><b>Para tener en cuenta</b>${q[5].o}</div>`:''}</details>`).join(''):''}).join('');
+ $('list').innerHTML=h||'<p style="margin-top:20px">No encontré nada con eso. Probá con una sola palabra.</p>'};
+const tab=t=>{st.tab=t;for(const x of 'rql'){$('p-'+x).hidden=x!=t;$('t-'+x).setAttribute('aria-selected',x==t)}if(t=='q')st.quiz?drawQuiz():newQuiz();if(t=='l')drawList();save()};
+
+$('blk').innerHTML=`<option value="8">Fin de análisis (tu tema)</option><option value="0">Todos, al azar</option><option value="x">Lo que no salió o salió a medias</option>`+[1,2,3,4,5,6,7].map(b=>`<option value="${b}">${B[b]}</option>`).join('');
+$('mas').innerHTML=$('mas2').innerHTML=face('h');
+$('blk').onchange=e=>{st.blk=e.target.value;next()};
+$('txt').oninput=e=>{st.txt=e.target.value;save()};
+$('fix').onclick=()=>{if(!st.txt.trim()){$('txt').focus();return}st.g=grade(byN(st.cur),st.txt);drawRes();$('res').scrollIntoView({block:'start'})};
+$('dunno').onclick=()=>{st.g={...grade(byN(st.cur),''),no:1};drawRes();$('res').scrollIntoView({block:'nearest'})};
+$('skip').onclick=next;
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='nx')return next();if(b.id=='again'){st.g=null;st.txt='';draw();$('txt').focus();return}if(b.dataset.i){st.g.i[b.dataset.i]=2;drawRes()}};
+$('prog').onclick=e=>{const b=e.target.closest('button');if(b){st.blk=b.dataset.b;next()}};
+let sure=0;$('reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Tocá otra vez para borrar';setTimeout(()=>{sure=0;$('reset').textContent='Borrar mi avance'},4000);return}st.done={};st.g=null;st.ok=st.tot=0;draw()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||st.quiz.p)return;st.quiz.p=b.dataset.k;st.tot++;if(st.quiz.p==st.quiz.k)st.ok++;drawQuiz();save();$('why').scrollIntoView({block:'nearest'})};
+$('nextq').onclick=()=>{newQuiz();scrollTo({top:0})};
+$('find').oninput=drawList;
+for(const x of 'rql')$('t-'+x).onclick=()=>tab(x);
+
+const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(o&&o.done)st={...st,...o};if(st.quiz&&!S[st.quiz.k])st.quiz=null;draw();tab(st.tab)};
+start();
+}
+</script>
+</body>
+</html>
